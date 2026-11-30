@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔试面试题汇总 · Brutalist Pixel</title>
+    <meta name="description" content="汇总 Python、爬虫、FastAPI 等高频笔试与面试题，共 176 道，支持搜索、分类筛选与详情查看。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23050505'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%2322c55e'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23050505'/%3E%3C/svg%3E">
+</head>
+<body>
+
+    <div class="pixel-grid" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- ========== Nav ========== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span>TECH INTERVIEW</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">首页</a>
+                <a href="python.html" class="nav-link">Python</a>
+                <a href="crawler.html" class="nav-link">爬虫</a>
+                <a href="#bank" class="nav-link">题库</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="切换主题" aria-label="切换主题">LIGHT</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== Marquee ========== -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-inner">
+            <span class="marquee-text">★ 176 道高频笔面题 ★ PYTHON · 爬虫 · FASTAPI ★ 持续更新中 ★ 祝面试顺利 ★ 176 道高频笔面题 ★ PYTHON · 爬虫 · FASTAPI ★ 持续更新中 ★ 祝面试顺利 ★</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- ========== Hero ========== -->
+        <section class="hero">
+            <div class="container">
+                <span class="hero-label">Interview Question Bank v1.0</span>
+                <h1>笔面题库<br><em>刷题不过夜</em></h1>
+                <p class="hero-desc">
+                    收录 Python、爬虫、FastAPI 高频笔试与面试题，按分类归档，支持关键词检索。
+                    每道题附参考答案，适合面试前快速过一遍。
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-num" data-stat="total">176</span>
+                        <span class="stat-label">总题数</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-stat="python">156</span>
+                        <span class="stat-label">Python</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-stat="crawler">10</span>
+                        <span class="stat-label">爬虫</span>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <a href="#bank" class="btn">START 刷题</a>
+                    <a href="python.html" class="btn btn-ghost">Python 专题</a>
+                    <a href="crawler.html" class="btn btn-ghost">爬虫专题</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Problem ========== -->
+        <section class="section-pad">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="idx">[ 01 ]</span>
+                    面试到底考什么
+                </h2>
+                <p class="section-sub">从基础语法到并发模型，从爬虫框架到反爬对抗，覆盖三个主要方向。</p>
+
+                <div class="problem-grid">
+                    <div class="problem-cell">
+                        <span class="problem-num">[01]</span>
+                        <h3>Python 基础</h3>
+                        <p>变量、数据类型、字符串、列表字典、函数与作用域、装饰器、GIL、深浅拷贝。</p>
+                    </div>
+                    <div class="problem-cell">
+                        <span class="problem-num">[02]</span>
+                        <h3>爬虫工程</h3>
+                        <p>requests 与 urllib、Scrapy 组件、动态加载、代理 IP、验证码与反反爬策略。</p>
+                    </div>
+                    <div class="problem-cell">
+                        <span class="problem-num">[03]</span>
+                        <h3>FastAPI</h3>
+                        <p>路由与依赖注入、Pydantic 数据校验、异步处理、异常处理与自动文档。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Features ========== -->
+        <section class="section-pad">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="idx">[ 02 ]</span>
+                    题库功能
+                </h2>
+                <p class="section-sub">不只是题目列表，还提供检索和分类浏览。</p>
+
+                <div class="feature-grid">
+                    <div class="feature-card" data-index="[ A ]">
+                        <div class="feature-icon"><span class="emoji">⌕</span></div>
+                        <h3>关键词搜索</h3>
+                        <p>按题目标题、答案正文、来源同时检索，输入即过滤，无需回车。</p>
+                    </div>
+                    <div class="feature-card" data-index="[ B ]">
+                        <div class="feature-icon"><span class="emoji">☰</span></div>
+                        <h3>分类筛选</h3>
+                        <p>Python / 爬虫 / FastAPI 一键切换，结果数量实时统计。</p>
+                    </div>
+                    <div class="feature-card" data-index="[ C ]">
+                        <div class="feature-icon"><span class="emoji">↗</span></div>
+                        <h3>详情查看</h3>
+                        <p>点击任意题目进入详情页，查看完整参考答案与来源标注。</p>
+                    </div>
+                    <div class="feature-card" data-index="[ D ]">
+                        <div class="feature-icon"><span class="emoji">◐</span></div>
+                        <h3>明暗主题</h3>
+                        <p>CRT 深色终端与纸白两种主题，选择会被记住，刷新不丢。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Tech Stack ========== -->
+        <section class="section-pad">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="idx">[ 03 ]</span>
+                    Tech Stack
+                </h2>
+                <p class="section-sub">题库覆盖的技术栈。</p>
+
+                <div class="tech-grid">
+                    <div class="tech-cell">
+                        <span class="tech-name">PYTHON</span>
+                        <span class="tech-role">语言核心与标准库</span>
+                    </div>
+                    <div class="tech-cell">
+                        <span class="tech-name">SCRAPY</span>
+                        <span class="tech-role">爬虫框架与中间件</span>
+                    </div>
+                    <div class="tech-cell">
+                        <span class="tech-name">FASTAPI</span>
+                        <span class="tech-role">异步 Web 与校验</span>
+                    </div>
+                    <div class="tech-cell">
+                        <span class="tech-name">SELENIUM</span>
+                        <span class="tech-role">浏览器自动化</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Demo Preview ========== -->
+        <section class="section-pad">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="idx">[ 04 ]</span>
+                    终端预览
+                </h2>
+                <p class="section-sub">题库以终端风格呈现，搜索、筛选、查看一气呵成。</p>
+
+                <div class="demo-window">
+                    <div class="demo-titlebar">
+                        <span class="demo-dot dot-r"></span>
+                        <span class="demo-dot dot-y"></span>
+                        <span class="demo-dot dot-g"></span>
+                        <span class="demo-url">interview-bank ~ /questions</span>
+                    </div>
+                    <div class="demo-body">
+                        <p class="demo-prompt">$ grep -i "GIL" ./questions<span class="caret"></span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 题库 ========== -->
+        <section class="section-pad" id="bank">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="idx">[ 05 ]</span>
+                    题库
+                </h2>
+                <p class="section-sub">全部题目，支持搜索与分类筛选。</p>
+
+                <div class="toolbar">
+                    <div class="toolbar-tabs" id="filter-tabs">
+                        <button class="tab active" data-category="all">全部</button>
+                        <button class="tab" data-category="python">Python</button>
+                        <button class="tab" data-category="crawler">爬虫</button>
+                        <button class="tab" data-category="fastapi">FastAPI</button>
+                    </div>
+                    <div class="search-wrap">
+                        <input type="search" id="search-input" placeholder="搜索题目 / 答案 / 来源..." autocomplete="off">
+                    </div>
+                </div>
+
+                <p class="result-count" id="result-count">LOADING...</p>
+
+                <div class="question-list" id="question-list"></div>
+
+                <div class="empty-state" id="empty-state" style="display:none;">
+                    <h3>NO RESULT FOUND</h3>
+                    <p>没有匹配的题目，试试更换关键词或切换分类。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CTA ========== -->
+        <section class="section-pad">
+            <div class="container">
+                <div class="cta-block">
+                    <h2>准备好 <em>下场面试</em> 了吗</h2>
+                    <p>从第一道题开始，逐条过一遍，比临时抱佛脚强。</p>
+                    <div class="cta-buttons">
+                        <a href="#bank" class="btn">进入题库</a>
+                        <a href="python.html" class="btn btn-ghost">Python 专题</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">TECH INTERVIEW BANK</div>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="python.html">Python</a>
+                <a href="crawler.html">爬虫</a>
+            </div>
+            <div class="footer-copy">© 2026 面试题库 · 内容整理自公开网络资源，仅供学习交流</div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

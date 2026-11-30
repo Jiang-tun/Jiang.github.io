@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题目详情 · Brutalist Pixel</title>
+    <meta name="description" content="面试题详细参考答案">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23050505'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%2322c55e'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23050505'/%3E%3C/svg%3E">
+</head>
+<body>
+
+    <div class="pixel-grid" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span>TECH INTERVIEW</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="python.html" class="nav-link">Python</a>
+                <a href="crawler.html" class="nav-link">爬虫</a>
+                <a href="index.html#bank" class="nav-link">题库</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="切换主题" aria-label="切换主题">LIGHT</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="detail-wrap">
+        <div class="container">
+            <a href="javascript:history.back()" class="back-link">← BACK</a>
+
+            <article class="detail-card" id="detail-card">
+                <div class="detail-head">
+                    <div class="q-meta" id="detail-meta">
+                        <span class="tag tag-python">Python</span>
+                        <span>LOADING...</span>
+                    </div>
+                    <h1 id="detail-title">加载中...</h1>
+                    <div class="q-meta">
+                        <span id="detail-source">—</span>
+                        <span id="detail-id">#—</span>
+                    </div>
+                </div>
+                <div class="answer-body">
+                    <span class="answer-label">// REFERENCE ANSWER</span>
+                    <div class="answer-text" id="detail-answer">正在读取题目数据...</div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">TECH INTERVIEW BANK</div>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="python.html">Python</a>
+                <a href="crawler.html">爬虫</a>
+            </div>
+            <div class="footer-copy">© 2026 面试题库 · 内容整理自公开网络资源，仅供学习交流</div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        // --- 主题（与主站一致） ---
+        var toggle = document.getElementById('theme-toggle');
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                toggle.textContent = 'DARK';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                toggle.textContent = 'LIGHT';
+            }
+        }
+        var saved = localStorage.getItem('theme') || 'dark';
+        applyTheme(saved);
+        toggle.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            localStorage.setItem('theme', next);
+            applyTheme(next);
+        });
+
+        // --- 题目数据 ---
+        var tagMap = { python: 'Python', crawler: '爬虫', fastapi: 'FastAPI' };
+
+        function render(q) {
+            document.title = q.title + ' · Brutalist Pixel';
+            var tag = document.getElementById('detail-meta');
+            tag.innerHTML =
+                '<span class="tag tag-' + q.category + '">' + (tagMap[q.category] || q.category) + '</span>' +
+                '<span>' + (q.tags || []).join(' / ') + '</span>';
+            document.getElementById('detail-title').textContent = q.title;
+            document.getElementById('detail-source').textContent = q.source || '未知来源';
+            document.getElementById('detail-id').textContent = '#' + String(q.id).padStart(3, '0');
+
+            var text = q.answer || '暂无参考答案';
+            var lines = text.split('\n');
+            var html = lines.map(function (line) {
+                var l = line.trim();
+                if (!l) return '';
+                if (/^[•\-*]\s/.test(l)) {
+                    return '<span class="line-bullet">▸</span> ' + escapeHtml(l.replace(/^[•\-*]\s/, ''));
+                }
+                if (/^\d+[.、)]\s/.test(l)) {
+                    return '<span class="line-bullet">' + escapeHtml(l.match(/^\d+[.、)]/)[0]) + '</span> ' + escapeHtml(l.replace(/^\d+[.、)]\s*/, ''));
+                }
+                return escapeHtml(line);
+            }).join('\n');
+            document.getElementById('detail-answer').innerHTML = html;
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function showError(msg) {
+            document.getElementById('detail-title').textContent = '题目不存在';
+            document.getElementById('detail-answer').textContent = msg;
+        }
+
+        var params = new URLSearchParams(location.search);
+        var id = params.get('id');
+
+        var cached = null;
+        try { cached = JSON.parse(sessionStorage.getItem('currentQuestion') || 'null'); } catch (e) {}
+
+        // 优先按 id 从最新数据拉取；失败时回退到 sessionStorage 缓存。
+        if (id) {
+            fetch('data/questions.json')
+                .then(function (r) { return r.json(); })
+                .then(function (list) {
+                    var q = list.find(function (x) { return String(x.id) === String(id); });
+                    if (q) render(q); else showError('未找到 id=' + id + ' 的题目。');
+                })
+                .catch(function () {
+                    if (cached && String(cached.id) === String(id)) {
+                        render(cached);
+                    } else {
+                        showError('题目数据加载失败，请从题库列表重新进入。');
+                    }
+                });
+        } else if (cached) {
+            render(cached);
+        } else {
+            showError('缺少题目 id，请从题库列表进入详情页。');
+        }
+    })();
+    </script>
+</body>
+</html>

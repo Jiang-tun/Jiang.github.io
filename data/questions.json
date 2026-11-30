@@ -1,0 +1,1779 @@
+[
+  {
+    "id": 1,
+    "title": "一行代码实现1–100之和？",
+    "answer": "sum(range(0, 100))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "如何在一个函数内部修改全局变量？",
+    "answer": "num = 5\ndef func():\nglobal num\nnum = 4\nfunc()\nprint(num)",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "列出5个常用Python标准库？",
+    "answer": "os：提供了不少与操作系统相关联的函数\nsys：通常用于命令行参数\nre：正则匹配\nmath：数学运算\ndatetime：处理日期时间",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "如何合并两个字典？",
+    "answer": "name = {'name': 'Gage'}\nage = {'age': 25}\nname.update(age)\nprint(name)",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "谈下Python的GIL？",
+    "answer": "• GIL是Python的全局解释器锁，同一进程中假如有多个线程，一个线程在Python程序的时候会霸占Python解释器（加了一把锁即GIL），使该进程内的其他线程无法，等该线程完后其他线程才能。\n• 如果线程过程中遇到耗时操作，则解释器锁解开，使其他线程。所以在多线程中，线程的仍是有先后顺序的，并不是同时进行。\n• 多进程中因为每个进程都能被系统分配资源，相当于每个进程有了一个Python解释器，所以多进程可以实现多个进程的同时，缺点是进程系统资源开销大。",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Python实现列表去重的方法？",
+    "answer": "num_list = [1, 3, 1, 5, 3, 6, 1]\nprint([num for num in set(num_list)])",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "fun(_args,kwargs)中的_args,kwargs什么意思？",
+    "answer": "• 如果你有其他语言基础的话，你应该听说过重载的概念，对，Python为了避免这种繁琐的情况发送，引入了args和kwargs；args用来接受非键值对的数据，即元组类型，而kwargs则用来接受键值对数据，即字典类",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Python2和Python3的range（100）的区别？",
+    "answer": "Python2返回列表，Python3返回迭代器，节约内存。",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "生成一个16位的随机字符串？",
+    "answer": "import string\nprint(''.join((random.choice(string.printable)) for i in range(16)))\n-------------------------------------------------\nX{|op?_gSM-ra%N\\",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "一句话解释什么样的语言能够用装饰器?",
+    "answer": "函数可以作为参数传递的语言，可以使用装饰器。",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Python内建数据类型有哪些？",
+    "answer": "整型--int\n布尔型--bool\n字符串--str\n列表--list\n元组--tuple\n字典--dict",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "简述面向对象中__new__和__init__区别？",
+    "answer": "1、__new__至少要有一个参数cls，代表当前类，此参数在实例化时由Python解释器自动识别。\n2、__new__必须要有返回值，返回实例化出来的实例，这点在自己实现__new__时要特别注意，可以return父类（通过super(当前类名, cls)）__new__出来的实例，或者直接是object的__new__出来的实例。\n3、__init__有一个参数self，就是这个__new__返回的实例，__init__在__new__的基础上可以完成一些其它初始化的动作，__init__不需要返回值。\n4、如果__new__创建的是当前类的实例，会自动调用__init__函数，通过return语句里面调用的__new__函数的第一个参数是cls来保证是当前类实例，如果是其他类的类名，；那么实际创建返回的就是其他类的实例，其实就不会调用当前类的__init__函数，也不会调用其他类的__init__函数。",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "简述with方法打开处理文件帮我我们做了什么？",
+    "answer": "打开文件在进行读写的时候可能会出现一些异常状况，如果按照常规的f.open写法，我们需要try,except,finally，做异常判断，并且文件最终不管遇到什么情况，都要执行finally f.close()关闭文件，with方法帮我们实现了finally中f.close（当然还有其他自定义功能，有兴趣可以研究with方法源码）。",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "列表[1,2,3,4,5],请使用map()函数输出[1,4,9,16,25]，并使用列表推导式提取出大于10的数，最终输出[16,25]？",
+    "answer": "num_list = [1, 2, 3, 4, 5]\nprint([x for x in list(map(lambda x: x * x, num_list)) if x > 10])",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "python中生成随机整数、随机小数、0–1之间小数方法？",
+    "answer": "import random\nprint(random.randint(1, 10)) # 随机整数\nprint(random.random()) # 0-1随机小数\nprint(random.uniform(2, 6)) # 指定随机小数",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "避免转义给字符串加哪个字母表示原始字符串？",
+    "answer": "b'input\\n' # bytes字节符，打印以b开头。\n输出：\nb'input\\n'\n-------\nr'input\\n' # 非转义原生字符，经处理'\\n'变成了'\\\\'和'n'。也就是\\n表示的是两个字符，而不是换行。\n输出：\n'input\\\\n'\n-------\nu'input\\n' # unicode编码字符，python3默认字符串编码方式。\n输出：\n'input\\n'",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "<div class=\"nam\">Python</div>，用正则匹配出标签里面的内容（“中国”），其中class的类名是不确定的。",
+    "answer": "import re\ns = 'Python'\nprint(re.findall(r'(.*?)', s))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Python中断言方法举例？",
+    "answer": "age = 10\nassert 0\nassert 0 < age < 10\nAssertionError",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "dict中fromkeys的用法",
+    "answer": "keys = ('info',)\nprint(dict.fromkeys(keys, ['Gage', '25', 'man']))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "请用正则表达式输出汉字",
+    "answer": "import re\na = \"not 404 found 中国 2018 我爱你\"\nr1 = '[a-zA-Z0-9’!\"#$%&\\'()*+,-./:;?@，。?★、…【】《》？“”‘’！[\\\\]^_`{|}~]+\\s?'\nprint(re.sub(r1, '', a))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Python2和Python3区别？列举5个",
+    "answer": "1.去除了<>，全部改用!=\n2.xrange() 改名为range()\n3.内存操作cStringIO改为StringIO\n4.加入nonlocal 作用：可以引用外层非全局变量\n5.zip()、map()和filter()都返回迭代器，而不是生成器，更加节约内存",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "列出Python中可变数据类型和不可变数据类型，为什么？",
+    "answer": "1、可变数据类型：list、dict、set\n2、不可变数据类型：int/float、str、tuple\n3、原理：可变数据类型即公用一个内存空间地址，不可变数据类型即每产生一个对象就会产生一个内存地",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "dict的内部实现？",
+    "answer": "• 在Python中，字典是通过哈希表实现的。也就是说，字典是一个数组，而数组的索引是键经过哈希函数处理后得到的。\n• 哈希函数的目的是使键均匀地分布在数组中。由于不同的键可能具有相同的哈希值，即可能出现冲突，高级的哈希函数能够使冲突数目最小化。",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "s = “ajldjlajfdljfddd”，去重并从小到大排序输出\"adfjl\"？",
+    "answer": "s1 = \"ajldjlajfdljfddd\"\nprint(''.join(sorted(set(s1))))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "用lambda函数实现两个数相乘？",
+    "answer": "mul = lambda x, y: x*y\nprint(mul(2, 4))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "字典根据键从小到大排序？",
+    "answer": "info = {'name': 'Gage', 'age': 25, 'sex': 'man'}\nprint(sorted(info.items(), key=lambda x: x[0]))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Python获取当前日期？",
+    "answer": "import time\nimport datetime\nprint(datetime.datetime.now())\nprint(time.strftime('%Y-%m-%d %H:%M:%S'))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "获取请求头的参数？",
+    "answer": "from urllib.parse import urlparse, parse_qs\ns2 = \"/get_feed_list?version_name=5.0.9.0&device_id=12242channel_name=google\"\ndef spiltline(value):\nurl = {'site': urlparse(value).path}\nurl.update(parse_qs(urlparse(value).query))\nreturn url",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "例举五条PEP8 规范",
+    "answer": "不要在行尾加分号, 也不要用分号将两条命令放在同一行\n不要使用反斜杠连接行\n不要在返回语句或条件语句中使用括号\n顶级定义之间空2行, 方法定义之间空1行，顶级定义之间空两行\n如果一个类不继承自其它类, 就显式的从object继承",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Python语言的运行机制",
+    "answer": "暂无参考答案",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Fibonacci数列",
+    "answer": "def fab(n):\na, b = 0, 1\nwhile n:\nyield b\na, b = b, a+b\nn -= 1",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Python三目运算",
+    "answer": "# 若果 a>b 成立 就输出 a-b 否则 a+b\nh = a-b if a>b else a+b",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "单例模式",
+    "answer": "class Single(object):\n__isstance = None\n__first_init = False\ndef __new__(cls, *args, **kwargs):\nif not cls.__isstance:\ncls.__isstance = object.__new__(cls)\nreturn cls.__isstance\ndef __init__(self, name):\nif not self.__first_init:\nself.name = name\nSingleton.__first_init = True",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "正则匹配优先级",
+    "answer": "暂无参考答案",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "统计字符串每个单词出现的次数",
+    "answer": "from collections import Counter\ns3 = \"kjalfj;ldsjafl;hdsllfdhg;lahfbl;hl;ahlf;h\"\nprint(Counter(s3))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "正则re.complie作用",
+    "answer": "• re.compile是将正则表达式编译成一个对象，加快速度，并重复使用",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "filter方法求出列表所有奇数并构造新列表，a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+    "answer": "a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(list(filter(lambda x: x % 2, a)))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "列表推导式求列表所有奇数并构造新列表，a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+    "answer": "print([x for x in a if x % 2])",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "a=（1，）b=(1)，c=(“1”) 分别是什么类型的数据？",
+    "answer": "print(type((1, ))) # tuple\nprint(type((1))) # int\nprint(type((\"1\"))) # str",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "两个列表[1,5,7,9]和[2,2,6,8]合并为[1,2,2,3,6,7,8,9]",
+    "answer": "l1 = [1, 5, 7, 9]\nl2 = [2, 2, 6, 8]\nl1.extend(l2)",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "用python删除文件和用linux命令删除文件方法",
+    "answer": "python：os.remove(文件名)\nlinux: rm 文件名",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "logging模块的使用？",
+    "answer": "import logging\nlogging.basicConfig(level =\nlogging.INFO,format = '%(asctime)s - %(name)s - %(levelname)s - %(message)s')\nlogger = logging.getLogger(__name__)\nlogger.info(\"Start print log\")\nlogger.debug(\"Do something\")\nlogger.warning(\"Something maybe fail.\")\nlogger.info(\"Finish\")",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "写一段自定义异常代码",
+    "answer": "#自定义异常用raise抛出异常\ndef fn():\ntry:\nfor i in range(5):\nif i>2:\nraise Exception(\"数字大于2了\")\nexcept Exception as ret:\nprint(ret)\nfn() ==》数字大于2了",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "正则表达式匹配中，（.）和（.?）匹配区别？",
+    "answer": "#（.*）是贪婪匹配，会把满足正则的尽可能多的往后匹配\n#（.*?）是非贪婪匹配，会把满足正则的尽可能少匹配\ns = \"哈哈呵呵\"\nimport re\nres1 = re.findall(\"(.*)\", s)\nprint(\"贪婪匹配\", res1)\nres2 = re.findall(\"(.*?)\", s)\nprint(\"非贪婪匹配\", res2)\n-------------------------\n输出：\n贪婪匹配 ['哈哈呵呵']\n非贪婪匹配 ['哈哈', '呵呵']",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "[[1,2],[3,4],[5,6]]一行代码展开该列表，得出[1,2,3,4,5,6]",
+    "answer": "a=[[1,2],[3,4],[5,6]]\nprint([j for i in a for j in i])",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "x=“abc”,y=“def”,z=[“d”,“e”,“f”],分别求出x.join(y)和x.join(z)返回的结果",
+    "answer": "#join()括号里面的是可迭代对象，x插入可迭代对象中间，形成字符串，结果一致\nx=\"abc\"\ny=\"def\"\nz=[\"d\",\"e\",\"f\"]\na=x.join(y)\nb=x.join(z)\nprint(a)\nprint(b)\n均输出：\ndabceabcf",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "举例说明异常模块中try except else finally的相关意义",
+    "answer": "try..except..else没有捕获到异常，执行else语句\ntry..except..finally不管是否捕获到异常，都执行finally语句",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "python中交换两个数值",
+    "answer": "a,b=1,2\na,b=b,a",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "举例说明zip()函数用法",
+    "answer": "list1 = [1, 2, 3, 5]\nlist2 = [4, 5, 6]\nzipped = zip(list1, list2)\n# print(list(zipped)) # [(1, 4), (2, 5), (3, 6)]\n# print(list(zip(*zipped))) # [(1, 2, 3), (4, 5, 6)]",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "a=“张明 98分”，用re.sub，将98替换为100",
+    "answer": "import re\na=\"张明 98分\"\nret=re.sub(r\"\\d+\",\"100\",a)\nprint(ret)",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "a=\"hello\"和b=\"你好\"编码成bytes类型",
+    "answer": "a=b\"hello\"\nb=\"你好\".encode()\nprint(a,b)\nprint(type(a),type(b))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "[1,2,3]+[4,5,6]的结果是多少？",
+    "answer": "print([1,2,3]+[4,5,6]) # [1, 2, 3, 4, 5, 6]",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "提高python运行效率的方法",
+    "answer": "1、使用生成器，因为可以节约大量内存\n2、循环代码优化，避免过多重复代码的执行\n3、核心模块用Cython PyPy等，提高效率\n4、多进程、多线程、协程\n5、多个if elif条件判断，可以把最有可能先发生的条件放到前面写，这样可以减少程序判断的次数，提高效率",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "遇到bug如何处理",
+    "answer": "1、细节上的错误，通过print（）打印，能执行到print（）说明一般上面的代码没有问题，分段检测程序是否有问题，如果是js的话可以alert或console.log\n2、如果涉及一些第三方框架，会去查官方文档或者一些技术博客。\n3、对于bug的管理与归类总结，一般测试将测试出的bug用teambin等bug管理工具进行记录，然后我们会一条一条进行修改，修改的过程也是理解业务逻辑和提高自己编程逻辑缜密性的方法，我也都会收藏做一些笔记记录。\n4、导包问题、城市定位多音字造成的显示错误问题",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "list=[2,3,5,4,9,6]，从小到大排序，不许用sort，输出[2,3,4,5,6,9]",
+    "answer": "def quicksort(list):\nif len(list) midpivot]\nfinallylist = quicksort(lessbeforemidpivot)+[midpivot]+quicksort(biggerafterpivot)\nreturn finallylist\nprint quicksort([2,3,5,4,9,6])",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "两数相除保留两位小数",
+    "answer": "print(round(5/3, 2))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "正则匹配，匹配日期2018-03-20",
+    "answer": "import re\nprint(re.findall\n('((?:(?:[2468][048]00|[13579][26]00|[1-9]\\d0[48]|[1-9]\\d[2468][048]|[1-9]\\d[13579][26])\n/(?:0?2/(?:0[1-9]|0?[1-9](?=\\D)|[12]\\d)))|(?:(?:[12]\\d{3})/(?:(?:0?2\n/(?:0[1-9]|0?[1-9](?=\\D)|1\\d|2[0-8]))|(?:0?[3578]\n/(?:0[1-9]|0?[1-9](?=\\D)|[12]\\d|3[01]))|(?:0?[469]/(?:0[1-9]|0?[1-9](?=\\D)|[12]\\d|30))|(?:1[02]\n/(?:0[1-9]|0?[1-9](?=\\D)|[12]\\d|3[01]))|(?:11/(?:0[1-9]|0?[1-9](?=\\D)|[12]\\d|30))|\n(?:0?1/(?:0[1-9]|0?[1-9](?=\\D)|[12]\\d|3[01])))))', 'Date：2018/03/20'))",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "使用pop和del删除字典中的\"name\"字段，dic={“name”:“zs”,“age”:18}",
+    "answer": "dic = {\"name\": \"zs\", \"age\": 18}\ndic.pop('name')\ndel dic['age']\nprint(dic) # {}",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "简述多线程、多进程",
+    "answer": "进程是资源（CPU、内存等）分配的基本单位，它是程序执行时的一个实例。\n线程是程序执行时的最小单位，它是进程的一个执行流。\n进程有自己的独立地址空间，每启动一个进程，系统就会为它分配地址空间，建立数据表来维护代码段、堆栈段和数据段，这种操作非常昂贵\n线程是共享进程中的数据的，使用相同的地址空间，因此CPU切换一个线程的花费远比进程要小很多，同时创建一个线程的开销也比进程要小很多",
+    "category": "python",
+    "source": "Python面试笔试题汇总(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "解释型和编译型语言的区别",
+    "answer": "• 编译型语言：把做好的源程序全部编译成二进制的可程序。然后，可直接这个程序。如：C，C++ ；\n• 解释型语言：把做好的源程序翻译一句，然后执行一句，直至结束！如：Python。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 61,
+    "title": "简述下 Python 中的字符串、列表、元组和字典",
+    "answer": "• 字符串（str）：字符串是用引号括起来的任意文本，是编程语言中最常用的数据类型。\n• 列表（list）：列表是有序的集合，可以向其中添加或删除元素。\n• 元组（tuple）：元组也是有序集合，元组中的数无法修改。即元组是不可变的。\n• 字典（dict）：字典是无序的集合，是由键值对（key-value）组成的。\n• 集合（set）：是一组 key 的集合，每个元素都是唯一，不重复且无序的。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 62,
+    "title": "简述上述数据类型的常用方法",
+    "answer": "字符串：\n• 切片：'luobodazahui'[1:3]\n• format：\"welcome to luobodazahui, dear {name}\"format(name=\"baby\")\n• join：可以用来连接字符串，将字符串、元组、列表中的元素以指定的字符(分隔符)连接生成一个新的字符串。'-'.join(['luo', 'bo', 'da', 'za', 'hui'])\n• String.replace(old,new,count)：将字符串中的 old字符替换为 New字符，count为替换的个数 'luobodazahui-haha'.replace('haha', 'good')\n• split：切割字符串，得到一个列表\n>>> mystr5 = 'luobo,dazahui good'\n>>> print(mystr5.split()) # 默认以空格分割\n['luobo,dazahui', 'good']\n>>> print(mystr5.split('h')) # 以h分割\n['luobo,daza', 'ui good']\n>>> print(mystr5.split(',')) # 以逗号分割\n['luobo', 'dazahui good']\n列表：\n• 切片，同字符串\n• append和 extend向列表中添加元素\n>>> mylist1 = [1, 2]\n>>> mylist2 = [3, 4]\n>>> mylist3 = [1, 2]\n>>> mylist1.append(mylist2)\n>>> print(mylist1)\n[1, 2, [3, 4]]\n>>> mylist3.extend(mylist2)\n>>> print(mylist3)\n[1, 2, 3, 4]\n• 删除元素\ndel：根据下标进行删除pop：删除最后一个元素remove：根据元素的值进行删除\n>>> mylist4 = ['a', 'b', 'c', 'd']\n>>> del mylist4[0]\n>>> print(mylist4)\n['b', 'c', 'd']\n>>> mylist4.pop()\n>>> print(mylist4)\n['b', 'c']\n>>> mylist4.remove('c')\n>>> print(mylist4)\n['b']\n• 元素排序 sort：是将list按特定顺序重新排列，默认为由小到大，参数 reverse=True可改为倒序，由大到小。\n>>> mylist5 = [1, 5, 2, 3, 4]\n>>> mylist5.sort()\n>>> print(mylist5)\n[1, 2, 3, 4, 5]\n>>> mylist5.reverse()\n>>> print(mylist5)\n[5, 4, 3, 2, 1]\n• reverse：是将list逆置。\n字典：\n• 清空字典 dict.clear()\n>>> dict1 = {'key1':1, 'key2':2}\n>>> dict1.clear()\n>>> dict1\n{}\n• 指定删除：使用 pop方法来指定删除字典中的某一项（随机的）。\n>>> dict1 = {'key1':1, 'key2':2}\n>>> d1 = dict1.pop('key1')\n>>> dict1\n{'key2': 2}\n>>> d1\n1\n• 遍历字典\n>>> dict2 = {'key1':1, 'key2':2}\n>>> mykey = [key for key in dict2] # ['key1', 'key2']\n>>> mykey\n['key1', 'key2']\n>>> myvalue = [value for value in dict2.values()]\n>>> myvalue\n[1, 2]\n>>> key_value = [(k, v) for k, v in dict2.items()]\n>>> key_value\n[('key1', 1), ('key2', 2)]\n• fromkeys用于创建一个新字典，以序列中元素做字典的键，value为字典所有键对应的初始值。\n>>> keys = ['zhangfei', 'guanyu', 'liubei', 'zhaoyun']\n>>> dict.fromkeys(keys, 0)\n{'zhangfei': 0, 'guanyu': 0, 'liubei': 0, 'zhaoyun': 0}\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 63,
+    "title": "简述 Python 中的字符串编码",
+    "answer": "计算机在最初的设计中，采用了8个比特（bit）作为一个字节（byte）的方式。一个字节能表示的最大的整数就是255，如果要表示更大的整数，就必须用更多的字节。最早，计算机只有 ASCII 编码，即只包含大小写英文字母、数字和一些符号，这些对于其他语言，如中文，日文显然是不够用的。后来又发明了Unicode，Unicode把所有语言都统一到一套编码里，这样就不会再有乱码问题了。当需要保存到硬盘或者需要传输的时候，就转换为UTF-8编码。UTF-8 是隶属于 Unicode 的可变长的编码方式。\n在 Python 中，以 Unicode 方式编码的字符串，可以使用 encode() 方法来编码成指定的 bytes，也可以通过 decode()方法来把 bytes编码成字符串。\n>>> \"你好\".encode('utf-8')\nb'\\xe4\\xbd\\xa0\\xe5\\xa5\\xbd'\n>>> b'\\xe4\\xb8\\xad\\xe6\\x96\\x87'.decode('utf-8')\n\"你好\"\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 64,
+    "title": "一行代码实现数值交换",
+    "answer": ">>> a, b = 1, 2\n>>> a, b = b, a\n>>> print(a, b)\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 65,
+    "title": "is 和 == 的区别",
+    "answer": "==是比较操作符，只是判断对象的值（value）是否一致，而 is 则判断的是对象之间的身份（内存地址）是否一致。对象的身份，可以通过 id() 方法来查看。\n>>> c = d = [1, 2]\n>>> e = [1, 2]\n>>> print(c is d)\nTrue\n>>> print(c == d)\nTrue\n>>> print(c is e)\nFalse\n>>> print(c == e)\nTrue\n只有 id一致时，is比较才会返回 True，而当 value一致时，== 比较就会返回 True。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 66,
+    "title": "Python 函数中的参数类型",
+    "answer": "位置参数，默认参数，可变参数，关键字参数。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 67,
+    "title": "*arg 和 **kwarg 作用",
+    "answer": "允许我们在调用函数的时候传入多个实参\n>>> def test(*arg, **kwarg):\n... if arg:\n... print(\"arg:\", arg)\n... if kwarg:\n... print(\"kearg:\", kwarg)\n...\n>>> test('ni', 'hao', key='world')\narg: ('ni', 'hao')\nkearg: {'key': 'world'}\n可以看出，*arg 会把位置参数转化为 tuple，**kwarg 会把关键字参数转化为 dict。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 68,
+    "title": "获取当前时间",
+    "answer": ">>> import time\n>>> import datetime\n>>> print(datetime.datetime.now())\n2022-09-12 19:51:24.314335\n>>> print(time.strftime('%Y-%m-%d %H:%M:%S'))\n2022-09-12 19:51:24\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 69,
+    "title": "PEP8 规范",
+    "answer": "简单列举10条：\n• 尽量以免单独使用小写字母’l’，大写字母’O’，以及大写字母’I’等容易混淆的字母。\n• 函数命名使用全部小写的方式，可以使用下划线。\n• 常量命名使用全部大写的方式，可以使用下划线。\n• 使用 has或 is前缀命名布尔元素，如: is_connect = True; has_member = False。\n• 不要在行尾加分号，也不要用分号将两条命令放在同一行。\n• 不要使用反斜杠连接行。\n• 方法定义之间空1行，顶级定义之间空两行。\n• 如果一个类不继承自其它类，就显式的从object继承。\n• 内部使用的类、方法或变量前，需加前缀_表明此为内部使用的。\n• 要用断言来实现静态类型检测。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 70,
+    "title": "Python 的深浅拷贝（🧡🧡）",
+    "answer": "• 浅拷贝\n>>> import copy\n>>> list1 = [1, 2, 3, [1, 2]]\n>>> list2 = copy.copy(list1)\n>>> list2.append('a')\n>>> list2[3].append('a')\n>>> list1\n[1, 2, 3, [1, 2, 'a']]\n>>> list2\n[1, 2, 3, [1, 2, 'a'], 'a']\n浅拷贝只成功”独立“拷贝了列表的外层，而列表的内层列表，还是共享的。（划重点！！！）\n• 深拷贝\n>>> import copy\n>>> list1 = [1, 2, 3, [1, 2]]\n>>> list3 = copy.deepcopy(list1)\n>>> list3.append('a')\n>>> list3[3].append('a')\n>>> list1\n[1, 2, 3, [1, 2]]\n>>> list3\n[1, 2, 3, [1, 2, 'a'], 'a']\n深拷贝使得两个列表完全独立开来，每一个列表的操作，都不会影响到另一个。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 71,
+    "title": "[lambda x:i*x for i in range(4)]🧡🧡",
+    "answer": "这是一道非常经典的题目了。\n>>> def num():\n... return [lambda x:i*x for i in range(4)]\n...\n>>> [m(1) for m in num()]\n[3, 3, 3, 3]\nwhy?\n详细看链接：《Python面试题目：[lambda x: x*i for i in range(4)]》\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 72,
+    "title": "打印九九乘法表",
+    "answer": ">>> for i in range(1, 10):\n... for j in range(1, i + 1):\n... print(f\"{i}*{j}={i * j}\", end=\" \")\n... print()\n...\n1*1=1\n2*1=2 2*2=4\n3*1=3 3*2=6 3*3=9\n4*1=4 4*2=8 4*3=12 4*4=16\n5*1=5 5*2=10 5*3=15 5*4=20 5*5=25\n6*1=6 6*2=12 6*3=18 6*4=24 6*5=30 6*6=36\n7*1=7 7*2=14 7*3=21 7*4=28 7*5=35 7*6=42 7*7=49\n8*1=8 8*2=16 8*3=24 8*4=32 8*5=40 8*6=48 8*7=56 8*8=64\n9*1=9 9*2=18 9*3=27 9*4=36 9*5=45 9*6=54 9*7=63 9*8=72 9*9=81\n知识点：print函数默认是会换行的，其有一个默认参数 end。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 73,
+    "title": "filter、map、reduce 的作用",
+    "answer": "• filter 函数用于过滤序列，它接收一个函数和一个序列，把函数作用在序列的每个元素上，然后根据返回值是True还是False决定保留还是丢弃该元素。\n>>> mylist = list(range(10))\n>>> list(filter(lambda x: x % 2 == 1, mylist))\n[1, 3, 5, 7, 9]\n• map函数传入一个函数和一个序列，并把函数作用到序列的每个元素上，返回一个可迭代对象。\n>>> list(map(lambda x: x % 2, mylist))\n[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]\n>>> list(map(lambda x: x * 2, mylist))\n[0, 2, 4, 6, 8, 10, 12, 14, 16, 18]\n• reduce函数用于递归计算，同样需要传入一个函数和一个序列，并把函数和序列元素的计算结果与下一个元素进行计算。\n>>> from functools import reduce\n>>> reduce(lambda x, y: x + y, range(101))\n5050\nreduce()的应用：\n• 一行代码搞定计算所有元素的积：\nreduce(lambda x, y: x * y, [1, 2, 3, 4])\n• 计算列表中所有元素的最大值：\nreduce(lambda x, y: x if x > y else y, [1, 2, 3, 4])\n• 有一个列表：[3, 5, 8, 1]对应的是3581的每一个数字，要从这个列表计算出原来的数，可以这样做：\nreduce(lambda x, y: x * 10 + y, [3, 5, 8, 1])\n可以看出，上面的三个函数与匿名函数相结合使用，可以写出强大简洁的代码。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 74,
+    "title": "为什么不建议函数的默认参数传入可变对象",
+    "answer": "例如：\n>>> def test(L=[]):\n... L.append('test')\n... print(L)\n...\n>>> test()\n['test']\n>>> test()\n['test', 'test']\n默认参数是一个列表，是可变对象[]，Python在函数定义的时候，默认参数 L 的值就被计算出来了，是[]，每次调用函数，如果 L 的值变了，那么下次调用时，默认参数的值就已经不再是[]了。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 75,
+    "title": "面向对象中__new__ 和 __init__ 区别（🧡🧡）",
+    "answer": "• __new__是在实例创建之前被调用的，因为它的任务就是创建实例然后返回该实例对象，是个静态方法。\n• __init__是当实例对象创建完成后被调用的，然后设置对象属性的一些初始值，通常用在初始化一个类实例的时候，是一个实例方法。\n• __new__至少要有一个参数cls，代表当前类，此参数在实例化时由 Python 解释器自动识别。\n• __new__必须要有返回值，返回实例化出来的实例，这点在自己实现__new__时要特别注意，可以 return 父类（通过 super(当前类名, cls)）__new__出来的实例，或者直接是 object的__new__出来的实例。\n• __init__有一个参数 self，就是这个__new__返回的实例，__init__在__new__的基础上可以完成一些其它初始化的动作，__init__不需要返回值。\n• 如果__new__创建的是当前类的实例，会自动调用__init__函数，通过 return 语句里面调用的__new__函数的第一个参数是 **cls**** 来保证是当前类实例**，如果是其他类的类名，那么实际创建返回的就是其他类的实例，其实就不会调用当前类的__init__函数，也不会调用其他类的__init__函数。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 76,
+    "title": "三元运算规则",
+    "answer": "看下面的例子：如果 a>b 成立 就输出 a-b 否则a+b。\n>>> >>> a, b = 1, 2\n>>> h = a - b if a > b else a + b\n>>> h\n3\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 77,
+    "title": "生成随机数",
+    "answer": ">>> import random\n>>> random.random()\n0.7571910055209727\n>>> random.randint(1, 100)\n23\n>>> random.uniform(1, 5)\n3.0640732831151687\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 78,
+    "title": "zip 函数用法",
+    "answer": "zip() 函数将可迭代的对象作为参数，将对象中对应的元素打包成一个元组，然后返回由这些元组组成的列表。\n>>> list1 = ['zhangfei', 'guanyu', 'liubei', 'zhaoyun']\n>>> list2 = [0, 3, 2, 4]\n>>> list(zip(list1, list2))\n[('zhangfei', 0), ('guanyu', 3), ('liubei', 2), ('zhaoyun', 4)]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 79,
+    "title": "range和xrange的区别",
+    "answer": "只有Python2中才有xrange()和range()，\nPython3\n中的range()其实就是Python2中xrange()。\n• range([start,] stop[, step])，根据start与stop指定的范围以及step设定的步长，生成一个序列；\n• xrange() 生成一个生成器，可以很大的节约内存。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 80,
+    "title": "with方法打开文件的作用",
+    "answer": "打开文件在进行读写的时候可能会出现一些异常状况，如果按照常规的f.open()写法，我们需要 try，except，finally，做异常判断，并且文件最终不管遇到什么情况，都要执行f.close() 关闭文件，with方法帮我们实现了finally 中 f.close()。\nwith open(\"hello.txt\", \"a\") as f:\nf.write(\"hello world!\")\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 81,
+    "title": "字符串转列表",
+    "answer": ">>> s = \"1,2,3,4,5,6,7,8,9\"\n>>> s.split(\",\")\n['1', '2', '3', '4', '5', '6', '7', '8', '9']\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 82,
+    "title": "字符串转整数",
+    "answer": ">>> s = \"1,2,3,4,5,6,7,8,9\"\n>>> list(map(lambda x: int(x), s.split(\",\")))\n[1, 2, 3, 4, 5, 6, 7, 8, 9]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 83,
+    "title": "删除列表中的重复值",
+    "answer": "利用集合去重：\n>>> mylist = [1, 2, 3, 4, 5, 5, 6, 7, 4, 3]\n>>> list(set(mylist))\n[1, 2, 3, 4, 5, 6, 7]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 84,
+    "title": "字符串单词统计",
+    "answer": "统计字符串中字母个数：\n>>> from collections import Counter\n>>> mystr = 'sdfsfsfsdfsd,were,hrhrgege.sdfwe!sfsdfs'\n>>> Counter(mystr)\nCounter({'s': 9,\n'd': 5,\n'f': 7,\n',': 2,\n'w': 2,\n'e': 5,\n'r': 3,\n'h': 2,\n'g': 2,\n'.': 1,\n'!': 1})\n统计字符串中单词个数\n>>> mystr2 = \"hello, Nice to meet you!\"\n>>> len(mystr2.split(\" \"))\n5\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 85,
+    "title": "列表推导，求奇偶数",
+    "answer": ">>> [x for x in range(20) if x % 2 == 1]\n[1, 3, 5, 7, 9, 11, 13, 15, 17, 19]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 86,
+    "title": "一行代码展开列表",
+    "answer": ">>> list1 = [[1, 2], [3, 4], [5, 6]]\n>>> [j for i in list1 for j in i]\n[1, 2, 3, 4, 5, 6]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 87,
+    "title": "实现二分法查找函数",
+    "answer": "二分查找算法也称折半查找，基本思想就是折半，对比大小后再折半查找，必须是有序序列才可以使用二分查找。\n非递归算法：\ndef binary_search(data, item):\nleft = 0\nright = len(data) - 1\nwhile left 0:\nmid = n // 2\nif data[mid] == item:\nreturn True\nelif data[mid] > item:\nreturn binary_search(data[:mid], item)\nelse:\nreturn binary_search(data[mid + 1:], item)\nreturn False\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 88,
+    "title": "合并两个元组到字典",
+    "answer": "如：(\"zhangfei\", \"guanyu\")，(66, 80) -> {'zhangfei': 66, 'guanyu': 80}。\n>>> a = (\"zhangfei\", \"guanyu\")\n>>> b = (66, 80)\n>>> dict(zip(a, b))\n{'zhangfei': 66, 'guanyu': 80}\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 89,
+    "title": "给出如下代码的输入，并简单解释",
+    "answer": "例子1：\n>>> a = (1, 2, 3, [4, 5, 6, 7], 8)\n>>> a[3] = 2\n报错：TypeError: ‘tuple’ object does not support item assignment。 原因：元组不能修改！tuple 是不可变类型，不能改变 tuple 里的元素。\n例子2：\n>>> a = (1, 2, 3, [4, 5, 6, 7], 8)\n>>> a[3][2] = 2\n>>> a\n(1, 2, 3, [4, 5, 2, 7], 8)\nlist 是可变类型，改变其元素是允许的。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 90,
+    "title": "字典和 json 转换",
+    "answer": "dict1 = {'zhangfei':1, \"liubei\":2, \"guanyu\": 4, \"zhaoyun\":3}\nmyjson = json.dumps(dict1) # 字典转JSON\nmydict = json.loads(myjson) # JSON转字典\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 91,
+    "title": "列表推导式、字典推导式和生成器",
+    "answer": "列表推导式：返回一个列表。\n>>> td_list = [i for i in range(10)]\n>>> td_list\n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n>>> type(td_list)\nlist\n生成器：\n>>> ge_list = (i for i in range(20))\n>>> ge_list\nat 0x000001C3C127AAC8>\n>>> type(ge_list)\ngenerator\n字典推导式：\n>>> dic = {k: 2 for k in [\"a\", \"b\", \"c\", \"d\"]}\n>>> dic\n{'a': 2, 'b': 2, 'c': 2, 'd': 2}\n>>> type(dic)\ndict\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 92,
+    "title": "简述 read、readline、readlines 的区别",
+    "answer": "• read() 读取整个文件\n• readline() 读取下一行,使用生成器方法\n• readlines() 读取整个文件到一个迭代器以供我们遍历\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 93,
+    "title": "打乱一个列表",
+    "answer": ">>> import random\n>>> list = list(range(1, 10))\n>>> random.shuffle(list)\n>>> list\n[3, 9, 1, 4, 6, 2, 8, 7, 5]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 94,
+    "title": "反转字符串",
+    "answer": ">>> 'luobodazahui'[::-1]\n'iuhazadoboul'\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 95,
+    "title": "单下划线和双下划线的作用",
+    "answer": "• __foo__：一种约定，Python内部的名字，用来区别其他用户自定义的命名，以防冲突，就是例如__init__()，__del__()，__call__()些特殊方法。\n• _foo：一种约定，用来指定变量私有。不能用from module import * 导入，其他方面和公有变量一样访问。\n• __foo：这个有真正的意义：解析器用_classname__foo来代替这个名字，以区别和其他类相同的命名，它无法直接像公有成员一样随便访问，通过对象名._类名__xxx这样的方式可以访问。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 96,
+    "title": "新式类和旧式类",
+    "answer": "• 在 python 里凡是继承了 object的类，都是新式类\n• Python3 里只有新式类\n• Python2 里面继承 object的是新式类，没有写父类的是经典类\n• 经典类目前在 Python 里基本没有应用\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 97,
+    "title": "Python 面向对象中的继承有什么特点",
+    "answer": "• 同时支持单继承与多继承，当只有一个父类时为单继承，当存在多个父类时为多继承；\n• 子类会继承父类所有的属性和方法，子类也可以覆盖父类同名的变量和方法；\n• 在继承中基类的构造（__init__()）方法不会被自动调用，它需要在其派生类的构造中专门调用；\n• 在调用基类的方法时，需要加上基类的类名前缀，且需要带上 self 参数变量。区别于在类中调用普通函数时并不需要带上 self 参数。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 98,
+    "title": "super 函数的作用",
+    "answer": "super()函数是用于调用父类(超类)的一个方法\nclass A():\ndef funcA(self):\nprint(\"this is func A\")\nclass B(A):\ndef funcA_in_B(self):\nsuper(B, self).funcA()\ndef funcC(self):\nprint(\"this is func C\")\n>>> ins = B()\n>>> ins.funcA_in_B()\nthis is func A\n>>> ins.funcC()\nthis is func C\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 99,
+    "title": "类中的各种函数",
+    "answer": "主要分为实例方法、类方法和静态方法。\n• 实例方法\n定义：第一个参数必须是实例对象，该参数名一般约定为“self”，通过它来传递实例的属性和方法（也可以传类的属性和方法）。 调用：只能由实例对象调用。\n• 类方法\n定义：使用装饰器@classmethod。第一个参数必须是当前类对象，该参数名一般约定为“cls”，通过它来传递类的属性和方法（不能传实例的属性和方法）。 调用：实例对象和类对象都可以调用。\n• 静态方法\n定义：使用装饰器@staticmethod。参数随意，没有“self”和“cls”参数，但是方法体中不能使用类或实例的任何属性和方法。 调用：实例对象和类对象都可以调用。\n静态方法是类中的函数，不需要实例。静态方法主要是用来存放逻辑性的代码，主要是一些逻辑属于类，但是和类本身没有交互。即在静态方法中，不会涉及到类中的方法和属性的操作。可以理解为将静态方法存在此类的名称空间中。\n类方法是将类本身作为对象进行操作的方法。他和静态方法的区别在于：不管这个方式是从实例调用还是从类调用，它都用第一个参数把类传递过来。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 100,
+    "title": "如何判断是函数还是方法",
+    "answer": "• 与类和实例无绑定关系的 function都属于函数（function）\n• 与类和实例有绑定关系的 function都属于方法（method）\n普通函数：\ndef func1():\npass\n>>> print(func1)\n类中的函数：\nclass People(object):\ndef func2(self):\npass\n@staticmethod\ndef func3():\npass\n@classmethod\ndef func4(cls):\npass\n>>> people = People()\n>>> print(people.func2)\n>\n>>> print(people.func3)\n>>> print(people.func4)\n>\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 101,
+    "title": "isinstance 的作用以及与type()的区别（🧡🧡）",
+    "answer": "isinstance()函数来判断一个对象是否是一个已知的类型，类似type()。\n区别：\n• type()不会认为子类是一种父类类型，不考虑继承关系；\n• isinstance()会认为子类是一种父类类型，考虑继承关系。\nclass A(object):\npass\nclass B(A):\npass\n>>> a = A()\n>>> b = B()\n>>> print(isinstance(a, A))\nTrue\n>>> print(type(a) == A)\nTrue\n>>> print(isinstance(b, A))\nTrue\n>>> print(type(b) == A)\nFalse\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 102,
+    "title": "单例模式与工厂模式",
+    "answer": "• 单例模式：主要目的是确保某一个类只有一个实例存在；\n• 工厂模式：包涵一个超类，这个超类提供一个抽象化的接口来创建一个特定类型的对象，而不是决定哪个对象可以被创建。\n单例模式： 这种模式涉及到一个单一的类，该类负责创建自己的对象，同时确保只有单个对象被创建。这个类提供了一种访问其唯一的对象的方式，可以直接访问，不需要实例化该类的对象。 意图：保证一个类仅有一个实例，并提供一个访问它的全局访问点。 主要解决：一个全局使用的类频繁地创建与销毁。 举例：操作一个文件，应该用一个唯一的实例去操作。\n工厂模式： 工厂类模式设计的核心是：让“生产”和“产品”解耦。 工厂模式的主要解决的问题：将原来分布在各个地方的对象创建过程单独抽离出来，交给工厂类负责创建。其他地方想要使用对象直接找工厂（即调用工厂的方法）获取对象。 优点：\n• 一个调用者想创建一个对象，只要知道其名称就可以了。\n• 扩展性高，如果想增加一个产品，只要扩展一个工厂类就可以。\n• 屏蔽产品的具体实现，调用者只关心产品的接口。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 103,
+    "title": "查看目录下的所有文件",
+    "answer": ">>> import os\n>>> print(os.listdir('.'))\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 104,
+    "title": "计算由1到5组成的互不重复的三位数",
+    "answer": "for i in range(1, 6):\nfor j in range(1, 6):\nfor k in range(1, 6):\nif (i != j) and i != k and j != k:\nprint(f\"{i}{j}{k}\")\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 105,
+    "title": "去除字符串首尾空格",
+    "answer": ">>> \" hello world \".strip()\n'hello world'\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 106,
+    "title": "去除字符串中间的空格",
+    "answer": "方法一：\n>>> \"hello you are good\".replace(\" \", \"\")\n'helloyouaregood'\n方法二：\n>>> \"\".join(\"hello you are good\".split(\" \"))\n'helloyouaregood'\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 107,
+    "title": "字符串格式化方式",
+    "answer": "方法一：使用 % 操作符\nprint(\"This is for %s\" % \"Python\")\nprint(\"This is for %s, and %s\" %(\"Python\", \"You\"))\n方法二：str.format（在 Python3 中，引入了这个新的字符串格式化方法）\nprint(\"This is my {}\".format(\"chat\"))\nprint(\"This is {name}, hope you can {do}\".format(name=\"zhouluob\", do=\"like\"))\n方法三：f-strings（在 Python3-6 中，引入了这个新的字符串格式化方法）\nname = \"luobodazahui\"\nprint(f\"hello {name}\")\n一个复杂些的例子：\ndef mytest(name, age):\nreturn f\"hello {name}, you are {age} years old!\"\n>>> people = mytest(\"luobo\", 20)\n>>> print(people)\nhello luobo, you are 20 years old!\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 108,
+    "title": "将\"hello world\"转换为首字母大写\"Hello World\"",
+    "answer": "title() 函数：\n>>> str1 = \"hello world\"\n>>> str1.title()\n'Hello World'\n不使用 title() 函数\n>>> str1 = \"hello world\"\n>>> \" \".join(list(map(lambda x: x.capitalize(), str1.split(\" \"))))\n'Hello World'\n>>> \" \".join(list(map(lambda x: x[0].upper() + x[1:], str1.split(\" \"))))\n'Hello World'\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 109,
+    "title": "一行代码转换列表中的整数为字符串",
+    "answer": "如：[1, 2, 3] -> [“1”, “2”, “3”]\n>>> list1 = [1, 2, 3]\n>>> list(map(lambda x: str(x), list1))\n['1', '2', '3']\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 110,
+    "title": "Python 中的反射（🧡🧡）",
+    "answer": "反射就是通过字符串的形式，导入模块；通过字符串的形式，去模块寻找指定函数，并执行。利用字符串的形式去对象（模块）中操作（查找/获取/删除/添加）成员，一种基于字符串的事件驱动！\n简单理解就是用来判断某个字符串是什么，是变量还是方法。 例子：先定义一个类：\nclass NewClass(object):\ndef __init__(self, name, male):\nself.name = name\nself.male = male\ndef myname(self):\nprint(f'My name is {self.name}')\ndef mymale(self):\nprint(f'I am a {self.male}')\n>>> people = NewClass('luobo', 'boy')\n>>> print(hasattr(people, 'name'))\nTrue\n>>> print(getattr(people, 'name'))\nluobo\n>>> setattr(people, 'male', 'girl')\n>>> print(getattr(people, 'male'))\ngirl\ngetattr，hasattr，setattr，delattr 对模块的修改都在内存中进行，并不会影响文件中真实内容。\n详情请看博客：《Python进阶系列》十八：详解Python中的反射——通过字符串的形式操作对象\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 111,
+    "title": "metaclass 元类（🧡🧡）",
+    "answer": "类与实例：首先定义类以后，就可以根据这个类创建出实例，所以：先定义类，然后创建实例； 类与元类：先定义元类， 根据 metaclass 创建出类，所以：先定义 metaclass，然后创建类。\nclass MyMetaclass(type):\ndef __new__(cls, class_name, class_parents, class_attr):\nclass_attr['print'] = \"this is my metaclass's subclass %s\" %class_name\nreturn type.__new__(cls, class_name, class_parents, class_attr)\nclass MyNewclass(object, metaclass=MyMetaclass):\npass\n>>> myinstance = MyNewclass()\n>>> myinstance.print\n\"this is my metaclass's subclass MyNewclass\"\n详细内容见博客：《Python进阶系列》十五：详解Python中的元类（metaclass）\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 112,
+    "title": "sort 和 sorted 的区别",
+    "answer": "不管是list.sort方法还是sorted函数，都有两个可选的关键字参数。\n• reverse：如果被设定为True，被排序的序列里的元素会以降序输出。这个参数的默认值是False。\n• key：一个只有一个参数的函数，这个函数会被用在序列里的每一个元素上，所产生的结果将是排序算法依赖的对比关键字。比如说，在对一些字符串排序时，可以用key=str.lower来实现忽略大小写的排序，或者是用key=len进行基于字符串长度的排序。这个参数的默认值是恒等函数，也就是默认用元素自己的值来排序。\nsort()是可变对象列表（list）的方法。sort()会改变可变对象。\n>>> list1 = [2, 1, 3]\n>>> print(list1.sort())\nNone\n>>> list1\n[1, 2, 3]\n>>> dict1.sort()\nTraceback (most recent call last):\nFile \"\", line 1, in\nAttributeError: 'dict' object has no attribute 'sort'\nsorted()是产生一个新的对象。sorted(L)返回一个排序后的L，不改变原始的L，sorted()适用于任何可迭代容器。\n>>> dict1 = {'test1':1, 'test2':2}\n>>> list1 = [2, 1, 3]\n>>> print(sorted(dict1))\n['test1', 'test2']\n>>> print(sorted(list1))\n[1, 2, 3]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 113,
+    "title": "Python 中的 GIL",
+    "answer": "GIL 是 Python 的全局解释器锁，同一进程中假如有多个线程，一个线程在 Python 程序的时候会占用 Python 解释器（加了一把锁即 GIL），使该进程内的其他线程无法，等该线程完后其他线程才能。如果线程过程中遇到耗时操作，则解释器锁解开，使其他线程。所以在多线程中，线程的仍是有先后顺序的，并不是同时进行。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 114,
+    "title": "产生8位随机密码（🧡🧡）",
+    "answer": "string 模块用法： 1、将大写的ASCII字符列表和数字组合起来\n>>> string.ascii_uppercase + string.digits\n'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'\n2、string.printable输出被视为可打印符号的 ASCII 字符组成的字符串。\n>>> string.printable\n'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!\"#$%&\\'()*+,-./:;?@[\\\\]^_`{|}~ \\t\\n\\r\\x0b\\x0c'\nstring.printable[:-7]去除被视为空白符号的 ASCII 字符组成的字符串。\n使用python的random模块，使用其中的choice方法，从给定的字符序列中随机选择字符组合。\n>>> import random\n>>> import string\n>>> \"\".join(random.choice(string.printable[:-7]) for i in range(8))\n这就产生了8位随机密码。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 115,
+    "title": "输出原始字符",
+    "answer": "python提供了输出原始字符串“r”的方法。\n>>> print('hello\\nworld')\nhello\nworld\n>>> print(b'hello\\nworld')\nb'hello\\nworld'\n>>> print(r'hello\\nworld')\nhello\\nworld\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 116,
+    "title": "简述 any() 和 all() 方法",
+    "answer": "all：如果存在 0，None，False 返回 False，否则返回 True； any：如果都是 0，None，False时，返回 False。\n例子：\n>>> all([1, 2, 3, 0])\nFalse\n>>> all([1, 2, 3])\nTrue\n>>> any([1, 2, 3])\nTrue\n>>> any([0, None, False])\nFalse\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 117,
+    "title": "反转整数",
+    "answer": "首先判断是否是整数，再判断是否是一位数字，最后再判断是不是负数。\ndef reverse_int(x):\nif not isinstance(x, int):\nreturn False\nif -10 >> reverse_int(-23837)\n-73832\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 118,
+    "title": "函数式编程（🧡🧡）",
+    "answer": "函数式编程是一种抽象程度很高的编程范式，纯粹的函数式编程语言编写的函数没有变量，因此，任意一个函数，只要输入是确定的，输出就是确定的，这种纯函数称之为没有副作用。而允许使用变量的程序设计语言，由于函数内部的变量状态不确定，同样的输入，可能得到不同的输出，因此，这种函数是有副作用的。由于 Python 允许使用变量，因此，Python 不是纯函数式编程语言。\n函数式编程的一个特点就是，允许把函数本身作为参数传入另一个函数，还允许返回一个函数！\n函数作为返回值例子：\ndef sum(*args):\ndef inner_sum():\ntmp = 0\nfor i in args:\ntmp += i\nreturn tmp\nreturn inner_sum\n>>> mysum = sum(2, 4, 6)\n>>> print(type(mysum))\n>>> mysum()\n12\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 119,
+    "title": "简述闭包（🧡🧡）",
+    "answer": "如果在一个内部函数里，对在外部作用域（但不是在全局作用域）的变量进行引用，那么内部函数就被认为是闭包（closure）。\n闭包特点：\n• 必须有一个内嵌函数；\n• 内嵌函数必须引用外部函数中的变量；\n• 外部函数的返回值必须是内嵌函数。\n详细看链接：《Python面试题目：[lambda x: x*i for i in range(4)]》\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 120,
+    "title": "简述装饰器（🧡🧡）",
+    "answer": "装饰器是一种特殊的闭包，就是在闭包的基础上传递了一个函数，然后覆盖原来函数的执行入口，以后调用这个函数的时候，就可以额外实现一些功能了。\n一个打印 log 的例子：\nimport time\ndef log(func):\ndef inner_log(*args, **kw):\nprint(\"Call: {}\".format(func.__name__))\nreturn func(*args, **kw)\nreturn inner_log\n@log\ndef timer():\nprint(time.time())\ntimer()\n# Call: timer\n# 1560171403.5128365\n本质上，decorator就是一个返回函数的高阶函数。\n详细看链接：《Python进阶系列》八：装饰器的用法\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 121,
+    "title": "协程的优点",
+    "answer": "协程的优点：\n• 最大优势就是协程极高的执行效率。因为子程序切换不是线程切换，而是由程序自身控制，因此，没有线程切换的开销，和多线程比，线程数量越多，协程的性能优势就越明显。\n• 不需要多线程的锁机制，因为只有一个线程，也不存在同时写变量冲突，在协程中控制共享资源不加锁，只需要判断状态就好了，所以执行效率比多线程高很多。\n因为协程是一个线程执行，那怎么利用多核CPU呢？最简单的方法是多进程+协程，既充分利用多核，又充分发挥协程的高效率，可获得极高的性能。\n其他一些重要的点：\n• 协程并没有增加线程数量，只是在线程的基础之上通过分时复用的方式多个协程，而且协程的切换在用户态完成，切换的代价比线程从用户态到内核态的代价小很多。\n• 因此在协程调用阻塞IO操作的时候，操作系统会让线程进入阻塞状态，当前的协程和其它绑定在该线程之上的协程都会陷入阻塞而得不到调度，这往往是不能接受的。\n• 因此在协程中不能调用导致线程阻塞的操作。也就是说，协程只有和异步IO结合起来，才能发挥最大的威力。\n• 协程对计算密集型的任务没有太大的好处，计算密集型的任务本身不需要大量的线程切换，因为协程主要解决以往线程或者进程上下文切换的开销问题，所以协程主要对那些I/O密集型应用更好。\n协程只有和异步IO结合起来才能发挥出最大的威力。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 122,
+    "title": "实现斐波那契数列",
+    "answer": "斐波那契数列：又称黄金分割数列，指的是这样一个数列：1、1、2、3、5、8、13、21、34、……在数学上，斐波纳契数列以如下被以递归的方法定义：\nF\n(\n1\n)\n=\n1\n,\nF\n(\n2\n)\n=\n1\n,\nF\n(\nn\n)\n=\nF\n(\nn\n−\n1\n)\n+\nF\n(\nn\n−\n2\n)\n(\nn\n≥\n2\n,\nn\n∈\nN\n∗\n)\nF(1)=1,F(2)=1, F(n)=F(n-1)+F(n-2)(n\\geq2,n\\in N*)\nF(1)=1,F(2)=1,F(n)=F(n−1)+F(n−2)(n≥2,n∈N∗)\n生成器法：\ndef fib(n):\nif n == 0:\nreturn False\nif not isinstance(n, int) or (abs(n) != n):\nreturn False\na, b = 0, 1\nwhile n:\na, b = b, a + b\nn -= 1\nyield a\n>>> fib(10)\n>>> [i for i in fib(10)]\n[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\n递归法：\ndef fib(n):\nif n == 0:\nreturn False\nif not isinstance(n, int) or (n >> fib(10)\n55\n>>> [fib(i) for i in range(1, 11)]\n[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 123,
+    "title": "正则切分字符串",
+    "answer": ">>> import re\n>>> str1 = \"hello world:luobo dazahui\"\n>>> re.split(r\":| \", str1)\n['hello', 'world', 'luobo', 'dazahui']\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 124,
+    "title": "yield 用法",
+    "answer": "yield 是用来生成迭代器的语法，在函数中，如果包含了 yield，那么这个函数就是一个迭代器。当代码执行至 yield 时，就会中断代码执行，直到程序调用 next() 函数时，才会在上次 yield 的地方继续执行。\n详情见：《Python中的迭代器和生成器》 。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 125,
+    "title": "冒泡排序",
+    "answer": "def Bubble(data, reversed):\nfor i in range(len(data) - 1):\nfor j in range(len(data) - i - 1):\nif data[j] > data[j + 1]:\ndata[j], data[j + 1] = data[j + 1], data[j]\nif reversed:\ndata.reverse()\nreturn data\n>>> Bubble(list1, True)\n[11, 9, 8, 5, 3, 2]\n>>> Bubble(list1, False)\n[2, 3, 5, 8, 9, 11]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 126,
+    "title": "快速排序",
+    "answer": "• 思想：首先任意选取一个数据（通常选用数组的第一个数）作为关键数据，然后将所有比它小的数都放到它前面，所有比它大的数都放到它后面，这个过程称为一趟快速排序，之后再递归排序两边的数据。\n• 挑选基准值：从数列中挑出一个元素，称为\"基准\"（pivot）。\n• 分割：重新排序数列，所有比基准值小的元素摆放在基准前面，所有比基准值大的元素摆在基准后面（与基准值相等的数可以到任何一边）。在这个分割结束之后，对基准值的排序就已经完成。\n• 递归排序子序列：递归地将小于基准值元素的子序列和大于基准值元素的子序列排序。\ndef partition(arr, low, high):\npivot = arr[low]\nwhile low = pivot:\nhigh -= 1\narr[low], arr[high] = arr[high], arr[low]\nwhile low >> list1 = [8, 5, 1, 3, 2, 10, 11, 4, 12, 20]\n>>> quickSort(list1, 0, len(list1) - 1)\n>>> list1\n[1, 2, 3, 4, 5, 8, 10, 11, 12, 20]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 127,
+    "title": "requests 简介",
+    "answer": "该库是发起 HTTP 请求的强大类库，调用简单，功能强大。\n>>> import requests\n>>> url = \"\n>>> response = requests.get(url) # 获得请求\n>>> response.encoding = \"utf-8\" # 改变其编码\n>>> html = response.text # 获得网页内容\n>>> binary_content = response.content # 获得二进制数据\n>>> raw = requests.get(url, stream=True) # 获得原始响应内容\n>>> headers = {'user-agent': 'my-test/0.1.1'} # 定制请求头\n>>> r = requests.get(url, headers=headers)\n>>> cookies = {\"cookie\": \"# your cookie\"} # cookie的使用\n>>> r = requests.get(url, cookies=cookies)\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 128,
+    "title": "比较两个 json 数据是否相等",
+    "answer": "方法一：\n• json数据转换成字典；\n• 将两个字典按key排好序，然后使用zip()函数将两个字典对应的元素打包成元组。比较对应的元素的value是否相等；\n• zip()函数用于将可迭代的对象作为参数，将对象中对应的元素打包成一个个元组。\n>>> file_text2 = '{\"name\":\"john\",\"age\":22,\"sex\":\"woman\",\"address\":\"USA\"}'\n>>> file_text1 = '{\"name\":\"john\",\"age\":22,\"sex\":\"man\",\"address\":\"USA\"}'\n>>> dict1 = json.loads(file_text1)\n>>> dict2 = json.loads(file_text2)\n>>> for s1, s2 in zip(sorted(dict1), sorted(dict2)):\nif str(dict1[s1]) != str(dict2[s2]):\nprint(s1 + \":\" + dict1[s1] + \"!=\" + s2 + \":\" + dict2[s2])\nsex:man!=sex:woman\n方法二：引入第三方模块jsonpatch。\n>>> import jsonpatch\n>>> src = {'numbers': [1, 3, 4, 8], 'foo': 'bar'}\n>>> dst = {'foo': 'bar', 'numbers': [1, 3, 8]}\n>>> patch = jsonpatch.JsonPatch.from_diff(src, dst)\n>>> print(patch)\n[{\"op\": \"remove\", \"path\": \"/numbers/2\"}]\n说明：两个json对象，src要变成dst，需要移除numbers下索引是2的元素。\n>>> src = {'numbers': [1, 3, 4, 8], 'foo': 'bar'}\n>>> dst = {'foo': 'bar', 'numbers': [1, 3, 4, 8]}\n>>> patch = jsonpatch.JsonPatch.from_diff(src, dst)\n>>> print(patch)\n[]\n若相等的话直接返回空列表。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 129,
+    "title": "读取键盘输入",
+    "answer": "def forinput():\ninput_text = input()\nprint(\"your input text is: \", input_text)\n>>> forinput()\n>? 2\nyour input text is: 2\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 130,
+    "title": "enumerate()的用法",
+    "answer": "enumerate()是 Python 内置函数。enumerate()函数用于将一个可遍历的数据对象（如列表、元组或字符串）组合为一个索引序列，同时列出数据和数据下标，一般用在for循环当中。\n它允许我们遍历数据并自动计数，用法如下：\nfor counter, value in enumerate(some_list):\nprint(counter, value)\n不只如此，enumerate() 也接受一些可选参数，这使它更有用。\n>>> my_list = ['apple', 'banana', 'grapes', 'pear']\n>>> for c, value in enumerate(my_list, 1):\n... print(c, value)\n...\n1 apple\n2 banana\n3 grapes\n4 pear\n上面这个可选参数允许我们定制从哪个数字开始枚举。\n此外，还可以用来创建包含索引的元组列表， 例如：\n>>> my_list = ['apple', 'banana', 'grapes', 'pear']\n>>> counter_list = list(enumerate(my_list, 1))\n>>> print(counter_list)\n[(1, 'apple'), (2, 'banana'), (3, 'grapes'), (4, 'pear')]\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 131,
+    "title": "pass 语句",
+    "answer": "pass是空语句，是为了保持程序结构的完整性。pass不做任何事情，一般用做占位语句。\ndef forpass(n):\nif n == 1:\npass\nelse:\nprint('not 1')\n>>> forpass(1)\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 132,
+    "title": "正则匹配邮箱",
+    "answer": ">>> import re\n>>> email_list= [\"test01@163.com\",\"test02@163.123\", \".test03g@qq.com\", \"test04@gmail.com\" ]\n>>> for email in email_list:\nret = re.match(\"[\\w]{4,20}@(.*)\\.com$\", email)\nif ret:\nprint(\"%s 是符合规定的邮件地址，匹配后结果是:%s\" % (email, ret.group()))\nelse:\nprint(\"%s 不符合要求\" % email)\ntest01@163.com 是符合规定的邮件地址，匹配后结果是:test01@163.com\ntest02@163.123 不符合要求\n.test03g@qq.com 不符合要求\ntest04@gmail.com 是符合规定的邮件地址，匹配后结果是:test04@gmail.com\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 133,
+    "title": "统计字符串中大写字母的数量",
+    "answer": ">>> str2 = 'werrQWSDdiWuW'\n>>> counter = 0\n>>> for i in str2:\nif i.isupper():\ncounter += 1\n>>> counter\n6\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 134,
+    "title": "json 序列化时保留中文",
+    "answer": "普通序列化：\n>>> import json\n>>> dict1 = {'name': '萝卜', 'age': 18}\n>>> dict1_new = json.dumps(dict1)\n>>> print(dict1_new)\n{\"name\": \"\\u841d\\u535c\", \"age\": 18}\n保留中文：\n>>> import json\n>>> dict1 = {'name': '萝卜', 'age': 18}\n>>> dict1_new = json.dumps(dict1, ensure_ascii=False)\n>>> print(dict1_new)\n{\"name\": \"萝卜\", \"age\": 18}\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 135,
+    "title": "简述继承",
+    "answer": "一个类继承自另一个类，也可以说是一个孩子类/派生类/子类，继承自父类/基类/超类，同时获取所有的类成员（属性和方法）。继承使我们可以重用代码，并且还可以更方便地创建和维护代码。\nPython 支持以下类型的继承：\n• 单继承：一个子类类继承自单个基类\n• 多重继承：一个子类继承自多个基类\n• 多级继承：一个子类继承自一个基类，而基类继承自另一个基类\n• 分层继承：多个子类继承自同一个基类\n• 混合继承：两种或两种以上继承类型的组合\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 136,
+    "title": "什么是猴子补丁（🧡🧡）",
+    "answer": "猴子补丁是指在时动态修改类和模块。\n猴子补丁主要有以下几个用处：\n• 在时替换方法、属性等；\n• 在不修改第三方代码的情况下增加原来不支持的功能；\n• 在时为内存中的对象增加 patch 而不是在磁盘的源代码中增加。\n详细看链接：《Python进阶系列》十七：详解Python中的猴子补丁——允许在时更改对象的行为\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 137,
+    "title": "help() 函数和 dir() 函数",
+    "answer": "help()函数返回帮助文档和参数说明\n>>> help(dict)\nHelp on class dict in module builtins:\nclass dict(object)\n| dict() -> new empty dictionary\n| dict(mapping) -> new dictionary initialized from a mapping object's\n| (key, value) pairs\n| dict(iterable) -> new dictionary initialized as if via:\n| d = {}\n| for k, v in iterable:\n| d[k] = v\n| dict(**kwargs) -> new dictionary initialized with the name=value pairs\n| in the keyword argument list. For example: dict(one=1, two=2)\n|\n| Methods defined here:\n......\ndir()函数返回对象中的所有成员 (任何类型)\n>>> dir(dict)\n['__class__',\n'__contains__',\n'__delattr__',\n'__delitem__',\n'__dir__',\n'__doc__',\n'__eq__',\n'__format__',\n'__ge__',\n'__getattribute__',\n......\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 138,
+    "title": "解释 Python 中的//，％和**运算符",
+    "answer": "• // 运算符执行地板除法，返回结果的整数部分 (向下取整)。\n• % 是取模符号，返回除法后的余数。\n• ** 符号表示取幂。 a**b 返回 a 的b 次方。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 139,
+    "title": "主动抛出异常",
+    "answer": "使用raise：\ndef test_raise(n):\nif not isinstance(n, int):\nraise Exception(\"not a int type\")\nelse:\nprint(\"good\")\n>>> test_raise(8.9)\nTraceback (most recent call last):\nFile \"D:\\Anaconda3\\lib\\site-packages\\IPython\\core\\interactiveshell.py\", line 3331, in run_code\nexec(code_obj, self.user_global_ns, self.user_ns)\nFile \"\", line 1, in\ntest_raise(8.9)\nFile \"\", line 3, in test_raise\nraise Exception(\"not a int type\")\nException: not a int type\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 140,
+    "title": "tuple 和 list 转换",
+    "answer": ">>> tuple1 = (1, 2, 3, 4)\n>>> list1 = list(tuple1)\n>>> print(list1)\n>>> tuple2 = tuple(list1)\n>>> print(tuple2)\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 141,
+    "title": "简述断言",
+    "answer": "Python 的断言就是检测一个条件，如果条件为真，它什么都不做；反之它触发一个带可选错误信息的 AssertionError。\ndef testassert(n):\nassert n == 2, \"n is not 2\"\nprint(\"n is 2\")\n>>> testassert(2)\nn is 2\n>>> testassert(3)\nTraceback (most recent call last):\nFile \"D:\\Anaconda3\\lib\\site-packages\\IPython\\core\\interactiveshell.py\", line 3331, in run_code\nexec(code_obj, self.user_global_ns, self.user_ns)\nFile \"\", line 1, in\ntestassert(3)\nFile \"\", line 2, in testassert\nassert n == 2, \"n is not 2\"\nAssertionError: n is not 2\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 142,
+    "title": "什么是异步非阻塞",
+    "answer": "同步异步指的是调用者与被调用者之间的关系。\n• 所谓同步，就是在发出一个功能调用时，在没有得到结果之前，该调用就不会返回，一旦调用返回，就得到了返回值；\n• 异步的概念和同步相对，调用在发出之后，这个调用就直接返回了，所以没有返回结果。当该异步功能完成后，被调用者可以通过状态、通知或回调来通知调用者。\n阻塞非阻塞是线程或进程之间的关系。\n• 阻塞调用是指调用结果返回之前，当前线程会被挂起（如遇到io操作）。调用线程只有在得到结果之后才会返回。函数只有在得到结果之后才会将阻塞的线程激活\n• 非阻塞和阻塞的概念相对应，非阻塞调用指在不能立刻得到结果之前也会立刻返回，同时该函数不会阻塞当前线程\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 143,
+    "title": "什么是负索引",
+    "answer": "Python 中的序列是有索引的，它由正数和负数组成。正的数字使用’0’作为第一个索引，‘1’作为第二个索引，以此类推。负数的索引从’-1’开始，表示序列中的最后一个索引，’ - 2’作为倒数第二个索引，依次类推。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 144,
+    "title": "退出 Python 后，内存是否全部释放",
+    "answer": "不是的，那些具有对象循环引用或者全局命名空间引用的变量，在 Python 退出时往往不会被释放， 另外不会释放 C 库保留的部分内容。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 145,
+    "title": "Flask 和 Django 的异同",
+    "answer": "• Flask 是 “microframework”，主要用来编写小型应用程序，不过随着 Python 的普及，很多大型程序也在使用 Flask。同时，在 Flask 中，我们必须使用外部库。\n• Django 适用于大型应用程序。它提供了灵活性，以及完整的程序框架和快速的项目生成方法。可以选择不同的数据库，URL结构，模板样式等。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 146,
+    "title": "创建删除操作系统上的文件",
+    "answer": ">>> f = open('test.txt', 'w')\n>>> f.close()\n>>> os.listdir()\n['.idea',\n'test.txt',\n'__pycache__']\n>>> os.remove('test.txt')\n>>> os.listdir()\n['.idea',\n'__pycache__']\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 147,
+    "title": "简述 logging 模块",
+    "answer": "logging 模块是 Python 内置的标准模块，主要用于输出日志，可以设置输出日志的等级、日志保存路径、日志文件回滚等；相比 print，具备如下优点：\n• 可以通过设置不同的日志等级，在 release 版本中只输出重要信息，而不必显示大量的调试信息\n• print 将所有信息都输出到标准输出中，严重影响开发者从标准输出中查看其它数据；logging 则可以由开发者决定将信息输出到什么地方，以及怎么输出。\n简单配置：\n>>> import logging\n>>> logging.debug(\"debug log\")\n>>> logging.info(\"info log\")\n>>> logging.warning(\"warning log\")\n>>> logging.error(\"error log\")\n>>> logging.critical(\"critica log\")\n默认情况下，只显示了大于等于WARNING级别的日志。logging.basicConfig()函数调整日志级别、输出格式等。\n详细看链接：《Python进阶系列》九：别再用print来打印了，试试logging模块\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 148,
+    "title": "统计字符串中字符出现次数",
+    "answer": ">>> from collections import Counter\n>>> str1 = \"nihsasehndciswemeotpxc\"\n>>> print(Counter(str1))\nCounter({'s': 3, 'e': 3, 'n': 2, 'i': 2, 'h': 2, 'c': 2, 'a': 1, 'd': 1, 'w': 1, 'm': 1, 'o': 1, 't': 1, 'p': 1, 'x': 1})\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 149,
+    "title": "正则 re.complie 的作用",
+    "answer": "re.compile 是将正则表达式编译成一个对象，加快速度，并重复使用。\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 150,
+    "title": "try except else finally 的意义",
+    "answer": "• try..except..else 没有捕获到异常，执行 else 语句\n• try..except..finally 不管是否捕获到异常，都执行 finally 语句\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 151,
+    "title": "反转列表",
+    "answer": "第一种方法：使用切片\n>>> list1 = list(range(10))\n>>> list1[::-1]\n[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]\n第二种方法：使用reverse()\n>>> list1 = list(range(10))\n>>> list1.reverse()\n>>> list1\n[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]\n需要注意的是：这两种方法都可以反转列表，但内置函数 reverse() 会更改原始列表，而切片方法会创建一个新列表。内置函数 reverse() 比列表切片方法更快！\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 152,
+    "title": "字符串中数字替换",
+    "answer": "使用 re 正则替换：\n>>> import re\n>>> str1 = '我是周萝卜，今年18岁'\n>>> re.sub(r\"\\d+\", \"20\", str1)\n'我是周萝卜，今年20岁'\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 153,
+    "title": "读取大文件（🧡🧡）",
+    "answer": "现要处理一个大小为10G的文件，但是内存只有4G，如果在只修改get_lines 函数而其他代码保持不 变的情况下，应该如何实现？需要考虑的问题都有那些？\ndef get_lines():\nwith open('file.txt','rb') as f:\nreturn f.readlines()\nif name == ' main ':\nfor e in get_lines():\nprocess(e) # 处理每一行数据\n方法一：readlines()函数在文件过大时并不适用，应添加参数，限制读取的字节数，并使用生成器。\ndef get_lines():\nl = []\nwith open('file.txt','rb') as f:\ndata = f.readlines(60000)\nl.append(data)\nyield l\n方法二：使用mmap\nfrom mmap import mmap\ndef get_lines(fp):\nwith open(fp, \"r+\") as f:\nm = mmap(f.fileno(), 0)\ntmp = 0\nfor i, char in enumerate(m):\nif char==b\"\\n\":\nyield m[tmp:i + 1].decode()\ntmp = i + 1\nif name ==\" main \":\nfor i in get_lines(\"fp_some_huge_file\"):\nprint(i)\n详细看链接：《Python进阶系列》二十八：mmap模块（处理大文本）\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 154,
+    "title": "输入日期， 判断这一天是这一年的第几天",
+    "answer": "import datetime\ndef dayofyear():\nyear = input(\"请输入年份: \")\nmonth = input(\"请输入月份: \")\nday = input(\"请输入天: \")\ndate1 = datetime.date(year=int(year), month=int(month), day=int(day))\ndate2 = datetime.date(year=int(year), month=1, day=1)\nreturn (date1 - date2).days + 1\n>>> dayofyear()\n请输入年份: >? 2022\n请输入月份: >? 5\n请输入天: >? 23\n143\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 155,
+    "title": "将字符串处理成字典",
+    "answer": ">>> k = \"k:1|k1:2|k2:3|k3:4\"\n>>> dict1 = {}\n>>> for items in k.split(\"|\"):\n... key, value = items.split(\":\")\n... dict1[key] = value\n字典推导式：\n>>> {k:v for items in k.split(\"|\") for k, v in (items.split(\":\"), )}\n{'k': '1', 'k1': '2', 'k2': '3', 'k3': '4'}\n\\quad\n\\quad",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 156,
+    "title": "下面代码的输出结果将是什么？",
+    "answer": "list = ['a','b','c','d','e']\nprint(list[10:])\n代码将输出[]，不会产生IndexError错误，就像所期望的那样，尝试用超出成员的个数的index来获取某个列表的成员。例如，尝试获取list[10]和之后的成员，会导致IndexError。然而，尝试获取列表的切片，开始的index超过了成员个数不会产生IndexError，而是仅仅返回一个空列表。这成为特别让人恶心的疑难杂症，因为的时候没有错误产生，导致Bug很难被追踪到。",
+    "category": "python",
+    "source": "Python八股文系列(CSDN)",
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "id": 157,
+    "title": "问: 请简述FastAPI的优缺点，并给出一些应用场景。",
+    "answer": "FastAPI 是一个现代、快速且高性能的 Python Web 框架，用于构建 RESTful API 和 Web 应用。它基于标准的 Python 类型提示，并结合了 Starlette 和 Pydantic 等库的功能。\n优点：\n• 高性能：FastAPI 使用异步编程模型和轻量级框架Starlette，使得其性能与 Node.js 和 Go 相媲美。\n• 类型安全：通过使用 Python 的类型提示，FastAPI 能够提供自动文档生成、数据验证以及错误处理等功能。\n• 易于学习和使用：FastAPI 有直观的语法，使得开发者能够快速上手并高效地开发项目。\n• 丰富的功能：支持 OAuth2 和 JWT 认证、OpenAPI 规范、WebSocket 和 GraphQL 等特性。\n• 可扩展性：FastAPI 可以轻松与其他库和服务集成，如数据库 ORM（如 SQLAlchemy）、身份验证库等。\n• 强大的文档：FastAPI 自动从代码生成交互式的 API 文档，方便用户查看和测试接口。\n缺点：\n• 社区规模相对较小：尽管 FastAPI 正在快速增长，但相比其他成熟的 Web 框架，它的社区和生态系统可能还相对较小。\n• 学习曲线：虽然 FastAPI 努力使自己对新手友好，但对于没有接触过类型提示或异步编程的开发者来说，仍有一定的学习曲线。\n• 兼容性问题：由于 FastAPI 需要 Python 3.6+ 并依赖于一些特定库，因此在某些环境下可能存在兼容性问题。\n应用场景：\n• 微服务架构：FastAPI 可以很好地作为微服务的一部分，利用其高效率和轻量化的特点。\n• API 后端开发：FastAPI 提供了一个强大而灵活的平台来创建 RESTful API，适用于各种类型的后端应用。\n• 实时通信应用：FastAPI 支持 WebSocket，适合需要实时更新的应用，如聊天系统或在线游戏。\n• 数据驱动的 Web 应用：FastAPI 可以与流行的数据库 ORM 集成，为数据密集型应用提供良好的支持。\n• 机器学习/人工智能项目的部署：FastAPI 可以帮助将 ML 或 AI 模型部署为 RESTful API，使其可以被其他应用程序调用。\n总之，FastAPI 是一个理想的工具，特别是在你需要高性能、类型安全和易用性的场景下。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 158,
+    "title": "问: 请解释一下什么是依赖注入，以及FastAPI是如何实现的？",
+    "answer": "依赖注入（Dependency Injection，简称DI）是一种软件\n设计模式\n，它有助于解耦应用程序的组件。在依赖注入中，一个对象的依赖关系不是由该对象自己创建或管理的，而是由外部容器或框架来提供和管理。\n这种做法有以下优点：\n• 降低耦合度：对象不需要知道如何创建它们的依赖项，这使得代码更易于测试、理解和维护。\n• 更好的可扩展性：可以通过更改配置而不是修改代码来替换或添加依赖项。\n• 更容易进行单元测试：可以在测试时轻松地替换依赖项为模拟对象，以便更好地隔离测试场景。\nFastAPI 在其设计中实现了依赖注入机制，允许开发者以声明式的方式定义依赖项，并在需要的地方自动注入它们。以下是 FastAPI 中实现依赖注入的基本步骤：\n• 定义依赖项：\n创建一个类或函数作为依赖项，通常会包含一些业务逻辑或者服务功能。\n• 装饰器标记：\n使用 Depends 装饰器将依赖项标记为可注入的。这个装饰器告诉 FastAPI 在调用依赖此依赖项的函数时应提供它。\nfrom fastapi import Depends\nclass MyDependency:\ndef __init__(self, some_parameter: str):\nself.some_parameter = some_parameter\ndef my_dependency(some_parameter: str) -> MyDependency:\nreturn MyDependency(some_parameter)\n@my_dependency # 或者 @Depends(my_dependency)\nasync def some_endpoint(dependency: MyDependency):\npass\n在这个例子中，MyDependency 类被标记为可注入的，然后在 some_endpoint 函数中通过 @my_dependency 装饰器注入。\n• 自动注入：\n当 FastAPI 接收到请求并开始处理路由时，它会检查哪些参数是依赖项，并根据需要实例化这些依赖项，然后将其传递给相应的处理函数。\n• 生命周期管理：\nFastAPI 还支持依赖项的多种生命周期策略，如单例（Singleton）、线程安全的并发单例（Scoped），以及每次请求都会创建新实例的瞬态（Transient）策略。这使得开发者可以根据需求调整依赖项的行为。\n• 依赖顺序：\n如果一个依赖项依赖于另一个依赖项，FastAPI 可以自动解决这些依赖关系，确保按照正确的顺序初始化和注入依赖项。\n通过这种方式，FastAPI 提供了一个直观且强大的依赖注入系统，帮助开发者构建松散耦合的应用程序，并简化了依赖管理过程。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 159,
+    "title": "问: 请简述一下什么是OpenAPI和Swagger，以及FastAPI是如何支持这些规范的？",
+    "answer": "OpenAPI 和 Swagger 是与 API 开发相关的规范和工具。\n• OpenAPI：\nOpenAPI（以前称为 Swagger 规范）是一个用于定义 RESTful API 的标准格式。它提供了一种描述 API 结构、端点、请求参数、响应数据等的通用语言，使得开发者可以更容易地理解和使用 API。OpenAPI 规范支持 JSON 和 YAML 格式，并且是跨语言、跨平台的。\n• Swagger：\nSwagger 是一个围绕 OpenAPI 规范构建的工具集。它包括了用于生成、可视化、测试和文档化 API 的各种工具。例如，Swagger UI 是一个交互式的 Web 界面，它可以读取 OpenAPI 规范文件并生成易于使用的 API 文档。\nFastAPI 通过集成 Starlette 和 Pydantic 库，实现了对 OpenAPI 和 Swagger 的支持：\n• 类型提示和模型：\nFastAPI 使用 Python 类型提示来推断 API 结构，并将其转换为 OpenAPI 规范。同时，FastAPI 利用 Pydantic 库进行数据验证，确保请求和响应的数据符合预期的结构。\n• 自动生成 OpenAPI 规范：\n当 FastAPI 应用时，它会自动创建一个 OpenAPI 规范文件（通常是 openapi.json 或 openapi.yaml），该文件包含了所有路由、参数、请求体、响应等内容的详细信息。\n• 内置 Swagger UI 支持：\nFastAPI 内置了对 Swagger UI 的支持，可以通过访问 /docs 或 /redoc 路径来查看应用的交互式 API 文档。这些文档直接从生成的 OpenAPI 规范中获取信息，因此始终保持最新。\n• 插件和扩展：\nFastAPI 还允许开发者添加额外的插件或扩展来增强其对 OpenAPI 和 Swagger 的支持。这可能包括定制错误处理、添加安全机制、调整文档样式等功能。\n总的来说，FastAPI 对 OpenAPI 和 Swagger 的支持使得开发者能够更轻松地设计、实现和文档化他们的 API，同时也提高了 API 的可发现性和可用性。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 160,
+    "title": "问: 请说明一下FastAPI是如何支持异步IO的？",
+    "answer": "FastAPI 是一个基于 Python 的现代 Web 开发框架，它利用了 Python 的异步 I/O 功能来实现高性能的网络应用程序。以下是如何 FastAPI 支持异步 I/O 的简要说明：\n• 基于 asyncio: FastAPI 建立在 asyncio 模块之上，这是 Python 内置的标准库之一，用于编写单线程并发程序。\n• 定义异步路径操作函数: 在 FastAPI 中，你可以使用 async def 定义你的路径操作函数，使其成为协程（coroutine）。这允许它们在事件循环中非阻塞地，并等待 I/O 操作完成，而不会阻止其他任务的执行。\n• 依赖注入和异步支持: FastAPI 的依赖注入系统也支持异步依赖。这意味着你可以在需要时异步地初始化或获取依赖项。\n• Starlette 库: FastAPI 实际上是构建在 Starlette 微框架之上的，而 Starlette 本身提供了对异步处理的支持。因此，FastAPI 可以利用 Starlette 的异步中间件、路由和其他功能。\n• 性能优化: 使用异步编程可以显著提高系统的性能，特别是在高并发场景下，如处理大量的数据库查询、文件读写或其他 I/O 密集型任务。\n• 并行性与扩展性: 异步编程使得 FastAPI 能够更好地处理多个请求，因为不同的请求可以在同一时间被处理，而不必按照顺序逐个完成。这有助于提高服务器资源的利用率，并为高负载下的扩展提供了可能。\n• 兼容性: 尽管 FastAPI 鼓励使用异步编程，但它同时也支持同步代码。如果你有已有的同步代码或者不希望进行异步编程，你可以直接在 FastAPI 中使用同步代码，但可能会牺牲一些性能优势。\n综上所述，FastAPI 通过其设计和底层使用的库，提供了全面的异步 I/O 支持，使开发者能够构建出高效、可扩展的 Web 应用程序。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 161,
+    "title": "问: 请详细介绍一下FastAPI是如何处理HTTP请求的？",
+    "answer": "FastAPI 是一个基于 Python 的现代 Web 开发框架，它通过高效和直观的方式处理 HTTP 请求。以下是 FastAPI 处理 HTTP 请求的详细步骤：\n• 路由解析：\n当用户向 FastAPI 应用程序发送一个请求时，该请求首先被传送到 Starlette（FastAPI 基于的一个轻量级 ASGI 微框架）的路由器。路由器根据请求的 URL 和方法（如 GET、POST 等）来确定哪个路径操作函数应该被调用来处理这个请求。\n• 依赖注入：\n在调用路径操作函数之前，FastAPI 会检查是否有定义在函数参数上的任何依赖项（使用 Depends 装饰器）。如果存在依赖项，FastAPI 会实例化或获取这些依赖项，并将它们作为参数传递给路径操作函数。\n• 异步处理：\n路径操作函数通常以 async def 定义，使其成为协程。这意味着当函数内部有 I/O 密集型操作时，可以利用 asyncio 模块进行非阻塞等待。这种异步编程模型允许 FastAPI 同时处理多个请求，从而提高服务器性能。\n• 请求数据解析：\nFastAPI 使用 Pydantic 库来解析和验证请求体中的数据。根据你如何定义你的路径操作函数的输入参数，FastAPI 可以自动地从 JSON、表单数据、查询参数等来源提取数据并将其转换为相应的 Python 类型。\n• 业务逻辑处理：\n路径操作函数包含了实际的业务逻辑，即对请求数据进行处理并生成响应内容。函数内的代码可以包含数据库查询、其他 API 调用、计算或其他需要的操作。\n• 异常处理：\n如果路径操作函数中抛出异常（包括自定义异常和预定义的 HTTP 异常），FastAPI 将捕获这些异常并返回适当的 HTTP 错误响应。这个特性使得开发者能够轻松地控制错误处理流程，而不需要编写复杂的错误处理代码。\n• 响应构建：\n当路径操作函数执行完毕后，其返回值会被用于构建响应。FastAPI 自动将返回的数据序列化为 JSON 或其他格式，并设置正确的 Content-Type 标头。\n• 响应发送：\n最后，响应被发送回客户端，完成一次完整的 HTTP 请求-响应周期。\n• 中间件支持：\nFastAPI 支持中间件，这是一些可以在请求到达路径操作函数之前或之后的可插拔功能组件。中间件可以用于添加跨域支持、身份验证、日志记录等功能。\n通过这些步骤，FastAPI 提供了一个灵活且高效的机制来处理 HTTP 请求，同时保持了清晰和简洁的代码结构。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 162,
+    "title": "问: 请详细描述一下FastAPI是如何处理请求/响应头的？",
+    "answer": "在 FastAPI 中，处理请求和响应头是通过以下方式实现的：\n• 获取请求头：\n要访问请求头中的信息，FastAPI 提供了 Request 类。你可以将它作为路径操作函数的一个参数（使用 Depends() 装饰器）来注入一个请求对象。一旦你有了这个请求对象，就可以通过其属性（如 .headers）来访问原始请求头字典。例如，要获取名为 “User-Agent” 的请求头，可以使用如下代码：request.headers.get(\"User-Agent\")。\n• 设置响应头：\n在路径操作函数中，你可以直接返回一个包含额外响应头的对象。这种对象可以是一个简单的 Python 字典或 HTTPResponse 对象。为了更方便地管理响应头，FastAPI 还提供了 Response 类，它可以用来创建带有自定义头部的 HTTP 响应。Response 类接受两个主要参数：要返回的数据和一组头部关键字参数。例如，要返回一个具有自定义 “Cache-Control” 头部的 JSON 响应，可以这样做：from fastapi.responses import Response\ndef my_endpoint():\ndata = {\"message\": \"Hello, world!\"}\nheaders = {\"Cache-Control\": \"max-age=60\"}\nreturn Response(content=data, media_type=\"application/json\", headers=headers)\n• 自动转换类型：\n当你在路径操作函数签名中声明一个类型为 Header 的参数时，FastAPI 会自动从请求头中提取该字段，并将其转换为你指定的类型。如果该字段不存在于请求头中，FastAPI 将根据你的配置抛出异常或提供默认值。示例：from fastapi import Header\ndef my_endpoint(x_token: str = Header(...)):\n# 使用 x_token 变量...\npass\n• 验证和转换：\n和其他类型的输入一样，FastAPI 允许对请求头进行验证和转换。这可以通过使用 Pydantic 模型或标准库类型来进行。例如，如果你希望确保 “Content-Type” 请求头总是存在的，并且它的值符合某种模式，你可以这样做：from pydantic import BaseModel\nfrom fastapi import Header\nclass ContentType(BaseModel):\nvalue: constr(regex=r\"^application/json$\")\ndef my_endpoint(content_type: ContentType = Header(...)):\n# 使用 content_type.value 变量...\npass\n总之，FastAPI 提供了一种直观的方式来处理请求和响应头。开发者可以直接访问请求头、添加自定义响应头，并利用类型提示和\n模型\n验证来确保数据的正确性。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 163,
+    "title": "问: 请阐述一下FastAPI是如何处理文件上传的？",
+    "answer": "在 FastAPI 中，处理文件上传是通过 UploadFile 类实现的。以下是使用 FastAPI 处理文件上传的基本步骤：\n• 导入所需模块：\n首先，在你的代码中导入所需的模块和类。from fastapi import File, UploadFile\n• 定义路径操作函数：\n创建一个路径操作函数，并在其参数列表中添加一个类型为 UploadFile 的参数。这个参数将用来接收上传的文件。@app.post(\"/upload-file/\")\nasync def upload_file(file: UploadFile):\n...\n• 读取文件内容：\n在路径操作函数内部，你可以访问 UploadFile 对象的 .file 属性来获取文件对象（通常是 SpooledTemporaryFile 或 BytesIO）。使用 .read() 方法可以读取文件内容。请注意，这会消耗内存，因此对于大文件，你可能需要分块读取或使用其他策略。file_content = await file.read()\n• 保存到本地文件系统：\n如果你想将文件保存到本地文件系统，可以使用 Python 的内置函数 open() 来创建一个新的文件，并使用 write() 函数将文件内容写入新文件。with open(\"new_filename.txt\", \"wb\") as new_file:\nnew_file.write(file_content)\n• 清理资源：\n为了确保释放临时文件所占用的资源，你需要调用 UploadFile 对象的 .close() 方法。await file.close()\n• 错误处理：\n考虑到文件上传可能会出现各种错误，你应该包含适当的异常处理代码。例如，检查文件大小、类型等。\n• 返回响应：\n最后，你可以根据业务需求返回适当的响应给客户端，告知他们文件上传的结果。\n除了以上基本步骤外，FastAPI 还允许你设置文件上传的限制，如最大大小、允许的文件类型等。这些配置可以通过使用 File 类型的额外参数进行指定。此外，还可以结合使用 Pydantic 模型对上传的文件进行验证。\n总的来说，FastAPI 提供了一个直观且功能丰富的机制来处理文件上传，使开发者能够轻松地构建支持文件上传的 Web 应用程序。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 164,
+    "title": "问: 请简述一下FastAPI是如何处理Session和Cookies的？",
+    "answer": "在 FastAPI 中，处理会话（Session）和 Cookies 是通过 Starlette 库提供的功能实现的。以下是 FastAPI 处理 Session 和 Cookies 的简要概述：\n• Cookies：\n设置响应中的 Cookies：你可以使用 Response 类的 .set_cookie() 方法来设置一个或多个 Cookies。这个方法接受 cookie 名称、值和其他可选参数，如过期时间、路径等。from fastapi import Response\n@app.get(\"/cookie/\")\nasync def set_cookie(response: Response):\nresponse.set_cookie(key=\"my_cookie\", value=\"the_value\")\n• 读取请求中的 Cookies：\n从请求中获取 Cookies：FastAPI 会自动将请求头中的 “Cookie” 字段解析为字典，并将其作为 Request 对象的 .cookies 属性提供。你可以在路径操作函数中访问此属性来读取请求中的 Cookies。from fastapi import Request\n@app.get(\"/read-cookie/\")\nasync def read_cookie(request: Request):\nmy_cookie = request.cookies.get(\"my_cookie\")\n...\n• Session：\n在 FastAPI 中，没有内置的 Session 支持。但是，你可以通过集成第三方库，如 itsdangerous 或 secure-cookie-session 来实现会话管理。使用这些库，你可以创建一个自定义中间件来处理会话数据的存储和检索。通常，这包括在请求时加载会话数据，以及在响应时更新和保存会话数据。\n• JWT：\n虽然 FastAPI 没有直接支持基于 JWT（JSON Web Tokens）的会话管理，但可以结合其他库，如 PyJWT 来实现 JWT 验证和授权。JWT 可以用于无状态的会话管理，在每个请求中携带令牌并在服务器端验证它。\n• 安全提示：\n请注意，无论使用哪种方式处理会话和 Cookies，都应确保遵循最佳的安全实践，如加密敏感信息、限制会话有效期等。\n总之，FastAPI 提供了基本的 Cookie 设置和读取功能，而对于更复杂的会话管理，需要开发者结合外部库进行实现。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 165,
+    "title": "问: 请解释一下FastAPI是如何处理HTTP重定向的？",
+    "answer": "在 FastAPI 中，处理 HTTP 重定向是通过 RedirectResponse 类实现的。以下是使用 FastAPI 处理 HTTP 重定向的基本步骤：\n• 导入所需模块：\n首先，在你的代码中导入所需的模块和类。from fastapi import RedirectResponse\n• 创建重定向响应：\n在路径操作函数内部，你可以创建一个 RedirectResponse 对象，并将你要重定向到的 URL 作为参数传递给它。@app.get(\"/redirect-me/\")\nasync def redirect_me():\nurl = \"\nreturn RedirectResponse(url)\n• 设置状态码（可选）：\n默认情况下，RedirectResponse 使用 HTTP 状态码 307 (Temporary Redirect)。如果你想使用其他状态码（如 301, 302），可以通过在创建 RedirectResponse 时提供额外的 status_code 参数来指定。return RedirectResponse(url, status_code=status.HTTP_301_MOVED_PERMANENTLY)\n• 添加额外头部信息（可选）：\n如果你需要向重定向响应添加自定义头部信息，可以将它们作为关键字参数传递给 RedirectResponse 构造函数。headers = {\"X-Custom-Header\": \"Some value\"}\nreturn RedirectResponse(url, headers=headers)\n• 返回响应：\n当你从路径操作函数返回 RedirectResponse 时，FastAPI 将自动发送适当的 HTTP 响应给客户端，指示他们重新定位到新的 URL。\n请注意，如果需要处理多个重定向或更复杂的逻辑，可能需要编写自定义中间件或扩展 FastAPI 的默认行为。另外，为了确保安全性和用户体验，应该谨慎使用重定向，并遵循最佳实践，例如避免无限循环、保护敏感数据等。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "id": 166,
+    "title": "问: 请说明一下FastAPI是如何处理异常和错误的？",
+    "answer": "在 FastAPI 中，处理异常和错误是通过使用装饰器和定义自定义异常类实现的。以下是 FastAPI 处理异常和错误的基本步骤：\n• 创建自定义异常类：\n如果你需要捕获特定类型的错误，可以创建一个继承自 Exception 的自定义异常类。class MyCustomError(Exception):\npass\n• 抛出异常：\n在路径操作函数中，当发生错误或不符合预期的情况时，你可以抛出相应的异常。这可以是内置的异常类型（如 ValueError），也可以是你自己定义的异常类。@app.get(\"/my-endpoint/\")\nasync def my_endpoint():\nif some_condition:\nraise MyCustomError(\"This is a custom error\")\n...\n• 全局异常处理：\n使用 @app.exception_handler() 装饰器来定义全局异常处理器。这个装饰器接受一个异常类作为参数，并返回一个处理该异常的函数。在这个函数内部，你可以决定如何响应给客户端。@app.exception_handler(MyCustomError)\nasync def handle_my_custom_error(request: Request, exc: MyCustomError):\nreturn JSONResponse(\nstatus_code=status.HTTP_400_BAD_REQUEST,\ncontent={\"error\": str(exc)},\n)\n• 路由级别的异常处理：\n如果你想为特定的路由或一组路由提供单独的异常处理逻辑，可以使用 FastAPI.include_router() 函数的 exception_handlers 参数。这个参数应该是一个字典，其中键是异常类，值是处理这些异常的函数。router = APIRouter()\n@router.get(\"/my-route/\")\nasync def my_route():\n...\n@router.exception_handler(MyCustomError)\nasync def handle_my_custom_error_for_this_route(request: Request, exc: MyCustomError):\n...\napp.include_router(router, exception_handlers={MyCustomError: handle_my_custom_error_for_this_route})\n• 标准 HTTP 异常：\n对于常见的 HTTP 错误状态码，FastAPI 提供了预定义的异常类，如 HTTPException。你可以直接使用这些异常类来快速引发标准的 HTTP 错误。from fastapi import HTTPException\n@app.get(\"/standard-error/\")\nasync def standard_error():\nraise HTTPException(status_code=404, detail=\"Not found\")\n• 其他异常处理：\n除了上述方法外，你还可以使用 Python 的标准异常处理机制（如 try/except 块）来捕获并处理异常。\n总之，FastAPI 提供了一个灵活且可扩展的异常处理系统，允许开发者轻松地定制错误处理逻辑，以满足应用程序的需求。",
+    "category": "fastapi",
+    "source": "FastAPI面试题(CSDN)",
+    "tags": [
+      "fastapi"
+    ]
+  },
+  {
+    "title": "爬虫中常用的反反爬策略有哪些？",
+    "answer": "1. User-Agent伪装：模拟浏览器请求头\n2. 代理IP：通过代理服务器轮换IP地址\n3. Cookies处理：携带有效的会话Cookie\n4. 验证码识别：使用OCR或打码平台\n5. 请求频率控制：设置合理的请求间隔，避免被封禁\n6. 模拟真实用户行为：随机化点击、滚动等操作",
+    "category": "crawler",
+    "source": "爬虫面试题宝典",
+    "tags": [
+      "反反爬",
+      "进阶"
+    ],
+    "id": 167
+  },
+  {
+    "title": "Scrapy框架的核心组件有哪些？",
+    "answer": "Scrapy的核心组件包括：\n• 引擎(Engine)：控制整个数据流转\n• 调度器(Scheduler)：管理待抓取的URL队列\n• 下载器(Downloader)：下载网页内容\n• 爬虫(Spider)：解析响应，提取数据和新URL\n• 项目管道(Item Pipeline)：处理提取的数据（清洗、存储）\n• 下载中间件(DM)：在引擎和下载器之间处理请求/响应\n• 爬虫中间件(SM)：在引擎和爬虫之间处理响应",
+    "category": "crawler",
+    "source": "Scrapy面试题",
+    "tags": [
+      "Scrapy",
+      "框架"
+    ],
+    "id": 168
+  },
+  {
+    "title": "爬虫中如何处理动态加载的数据？",
+    "answer": "处理动态加载数据的方法：\n1. 使用Selenium/Playwright模拟浏览器渲染JavaScript\n2. 分析网络请求，直接调用后端API接口\n3. 使用Pyppeteer（无头Chrome）\n4. 研究加密参数和签名算法，模拟前端请求\n5. 使用浏览器自动化工具结合代理IP",
+    "category": "crawler",
+    "source": "爬虫进阶面试题",
+    "tags": [
+      "动态加载",
+      "进阶",
+      "Selenium"
+    ],
+    "id": 169
+  },
+  {
+    "title": "requests库和urllib库的区别是什么？",
+    "answer": "requests是第三方库，使用更简单：\n• API设计更人性化，代码更简洁\n• 原生支持会话(Session)保持Cookies\n• 自动处理内容压缩\n• 更友好的异常处理\n• 支持国际化域名和URL\n\nurllib是Python标准库：\n• 无需安装，内置可用\n• 功能较基础，代码较冗长\n• 需要手动处理许多细节",
+    "category": "crawler",
+    "source": "Python爬虫基础",
+    "tags": [
+      "requests",
+      "urllib",
+      "基础"
+    ],
+    "id": 170
+  },
+  {
+    "title": "如何防止爬虫被目标网站封禁IP？",
+    "answer": "防止IP被封禁的方法：\n1. 使用代理IP池，定期更换IP\n2. 控制请求频率，设置合理的download_delay\n3. 随机化请求间隔，模拟人工行为\n4. 正确设置请求头(User-Agent, Referer等)\n5. 避免在短时间内大量请求同一域名\n6. 处理好Cookies和会话状态\n7. 遇到429/403等状态码时进行退避重试",
+    "category": "crawler",
+    "source": "爬虫反反爬面试题",
+    "tags": [
+      "代理IP",
+      "反封禁",
+      "进阶"
+    ],
+    "id": 171
+  },
+  {
+    "title": "Python中实现异步爬虫的常用库有哪些？",
+    "answer": "Python异步爬虫常用库：\n• asyncio：Python标准库，异步IO基础\n• aiohttp：基于asyncio的异步HTTP客户端\n• httpx：支持同步和异步，功能类似requests\n• scrapy-playwright：Scrapy与Playwright集成\n• grequests：gevent + requests的异步方案\n\n异步爬虫可大幅提升并发请求能力，适合大规模数据抓取。",
+    "category": "crawler",
+    "source": "异步爬虫面试题",
+    "tags": [
+      "异步",
+      "aiohttp",
+      "asyncio"
+    ],
+    "id": 172
+  },
+  {
+    "title": "XPath和CSS选择器在爬虫中的区别？",
+    "answer": "XPath：\n• 功能更强大，支持向上导航(父节点)\n• 可根据文本内容定位元素\n• 语法较复杂，学习成本高\n\nCSS选择器：\n• 语法简洁，前端开发更熟悉\n• 性能通常略好于XPath\n• 只能向下导航，无法根据文本定位\n\n爬虫中两者常混合使用，根据场景选择。",
+    "category": "crawler",
+    "source": "爬虫数据解析面试题",
+    "tags": [
+      "XPath",
+      "CSS选择器",
+      "解析"
+    ],
+    "id": 173
+  },
+  {
+    "title": "验证码识别在爬虫中如何处理？",
+    "answer": "验证码处理方案：\n1. 简单图形验证码：使用PIL+Tesseract OCR识别\n2. 复杂验证码：使用打码平台(如超级鹰、云码)\n3. 滑块验证码：模拟轨迹，计算滑块移动距离\n4. 点选验证码：识别图片中的特定元素\n5. 极验/Geetest等高级验证码：需要分析前端JS加密逻辑\n6. 尽量避免频繁触发验证码，通过控制请求频率降低出现概率",
+    "category": "crawler",
+    "source": "爬虫验证码处理面试题",
+    "tags": [
+      "验证码",
+      "OCR",
+      "反反爬"
+    ],
+    "id": 174
+  },
+  {
+    "title": "Scrapy中的Item Pipeline有什么作用？",
+    "answer": "Item Pipeline是Scrapy处理提取数据的组件，主要作用：\n• 数据清洗：去除HTML标签、空格、特殊字符\n• 数据验证：检查字段是否完整、格式是否正确\n• 数据去重：基于指定字段过滤重复数据\n• 数据存储：保存到MySQL、MongoDB、Redis、文件等\n• 数据导出：导出为CSV、JSON、XML等格式\n\nPipeline中的process_item方法是核心处理入口。",
+    "category": "crawler",
+    "source": "Scrapy框架面试题",
+    "tags": [
+      "Scrapy",
+      "Pipeline",
+      "存储"
+    ],
+    "id": 175
+  },
+  {
+    "title": "爬虫中如何处理分页数据？",
+    "answer": "处理分页数据的方法：\n1. URL参数分页：修改page/offset参数，循环请求\n2. 翻页按钮分页：解析下一页链接，递归跟进\n3. AJAX分页：分析异步加载接口，直接请求API\n4. 无限滚动分页：模拟滚动或调用加载更多接口\n5. 游标分页：使用游标(cursor)参数进行分页查询\n\n需设置最大页数或终止条件，避免无限循环。",
+    "category": "crawler",
+    "source": "爬虫分页处理面试题",
+    "tags": [
+      "分页",
+      "爬虫基础"
+    ],
+    "id": 176
+  }
+]
