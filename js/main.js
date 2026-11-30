@@ -5,8 +5,8 @@
 (function () {
     'use strict';
 
-    var CATEGORY_LABEL = { python: 'Python', crawler: '爬虫', fastapi: 'FastAPI', mysql:'MySQL' };
-    var CATEGORY_CLASS = { python: 'tag-python', crawler: 'tag-crawler', fastapi: 'tag-fastapi', mysql:'tag-mysql' };
+    var CATEGORY_LABEL = { python: 'Python', crawler: '爬虫', fastapi: 'FastAPI', mysql: 'MySQL' };
+    var CATEGORY_CLASS = { python: 'tag-python', crawler: 'tag-crawler', fastapi: 'tag-fastapi', mysql: 'tag-mysql' };
 
     var allQuestions = [];
     var currentCategory = 'all';
@@ -108,7 +108,7 @@
 
     // ---------- 统计数字 ----------
     function updateStats() {
-        var counts = { total: allQuestions.length, python: 0, crawler: 0, fastapi: 0 };
+        var counts = { total: allQuestions.length, python: 0, crawler: 0, fastapi: 0, mysql: 0 };
         allQuestions.forEach(function (q) {
             if (counts[q.category] !== undefined) counts[q.category] += 1;
         });

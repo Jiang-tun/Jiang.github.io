@@ -26,6 +26,7 @@
                 <a href="index.html" class="nav-link">首页</a>
                 <a href="python.html" class="nav-link">Python</a>
                 <a href="crawler.html" class="nav-link">爬虫</a>
+                <a href="mysql.html" class="nav-link">MySQL</a>
                 <a href="index.html#bank" class="nav-link">题库</a>
             </div>
             <div class="nav-actions">
@@ -65,6 +66,7 @@
                 <a href="index.html">首页</a>
                 <a href="python.html">Python</a>
                 <a href="crawler.html">爬虫</a>
+                <a href="mysql.html">MySQL</a>
             </div>
             <div class="footer-copy">© 2026 面试题库 · 内容整理自公开网络资源，仅供学习交流</div>
         </div>
@@ -92,14 +94,17 @@
         });
 
         // --- 题目数据 ---
-        var tagMap = { python: 'Python', crawler: '爬虫', fastapi: 'FastAPI' };
+        var tagMap = { python: 'Python', crawler: '爬虫', fastapi: 'FastAPI', mysql: 'MySQL', sql: 'MySQL' };
 
         function render(q) {
             document.title = q.title + ' · Brutalist Pixel';
             var tag = document.getElementById('detail-meta');
+            var extra = (q.tags || []).filter(function (t) {
+                return String(t).toLowerCase() !== String(q.category).toLowerCase();
+            }).join(' / ');
             tag.innerHTML =
                 '<span class="tag tag-' + q.category + '">' + (tagMap[q.category] || q.category) + '</span>' +
-                '<span>' + (q.tags || []).join(' / ') + '</span>';
+                (extra ? '<span>' + escapeHtml(extra) + '</span>' : '');
             document.getElementById('detail-title').textContent = q.title;
             document.getElementById('detail-source').textContent = q.source || '未知来源';
             document.getElementById('detail-id').textContent = '#' + String(q.id).padStart(3, '0');
