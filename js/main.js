@@ -5,8 +5,8 @@
 (function () {
     'use strict';
 
-    var CATEGORY_LABEL = { python: 'Python', crawler: '爬虫', fastapi: 'FastAPI' };
-    var CATEGORY_CLASS = { python: 'tag-python', crawler: 'tag-crawler', fastapi: 'tag-fastapi' };
+    var CATEGORY_LABEL = { python: 'Python', crawler: '爬虫', fastapi: 'FastAPI', mysql:'MySQL' };
+    var CATEGORY_CLASS = { python: 'tag-python', crawler: 'tag-crawler', fastapi: 'tag-fastapi', mysql:'tag-mysql' };
 
     var allQuestions = [];
     var currentCategory = 'all';
