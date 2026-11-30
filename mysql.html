@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL 面试题 · Brutalist Pixel</title>
+    <meta name="description" content="MySQL 高频笔试与面试题汇总">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23050505'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%2322c55e'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23050505'/%3E%3C/svg%3E">
+</head>
+<body data-fixed-category="MySQL">
+
+    <div class="pixel-grid" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span>TECH INTERVIEW</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="python.html" class="nav-link">Python</a>
+                <a href="crawler.html" class="nav-link">爬虫</a>
+                <a href="index.html#bank" class="nav-link">题库</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="切换主题" aria-label="切换主题">LIGHT</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-inner">
+            <span class="marquee-text">★ MYSQL 专题 ★ SQL和基本操作、数据库设计与管理、性能优化等多方面内容。介绍了SQL执行顺序、事务特性、索引使用等知识，还提及高并发处理、数据备份、死锁解决等问题 ★ 共 156 道 ★</span>
+        </div>
+    </div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="hero-label">Category / MySQL</span>
+                <h1>MySQL <em>面试题</em></h1>
+                <p>SQL和基本操作、数据库设计与管理、性能优化等多方面内容。介绍了SQL执行顺序、事务特性、索引使用等知识，还提及高并发处理、数据备份、死锁解决等问题</p>
+
+                <div class="hero-stats" style="max-width: 520px;">
+                    <div class="stat">
+                        <span class="stat-num" data-stat="MySQL">156</span>
+                        <span class="stat-label">MySQL 题数</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad" style="padding-top: 24px;">
+            <div class="container">
+                <div class="toolbar">
+                    <div class="toolbar-tabs" id="filter-tabs">
+                        <button class="tab active" data-category="MySQL">MySQL</button>
+                        <button class="tab" data-category="fastapi">FastAPI</button>
+                        <button class="tab" data-category="all">全部</button>
+                    </div>
+                    <div class="search-wrap">
+                        <input type="search" id="search-input" placeholder="搜索 MySQL 题目..." autocomplete="off">
+                    </div>
+                </div>
+
+                <p class="result-count" id="result-count">LOADING...</p>
+                <div class="question-list" id="question-list"></div>
+                <div class="empty-state" id="empty-state" style="display:none;">
+                    <h3>NO RESULT FOUND</h3>
+                    <p>没有匹配的题目，试试更换关键词。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">MySQL QUESTION BANK</div>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="mysql.html">MySQL</a>
+            </div>
+            <div class="footer-copy">© 2026 面试题库 · 内容整理自公开网络资源，仅供学习交流</div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
